@@ -1,5 +1,5 @@
 """
-Arara settings. Everything that varies between environments comes from the environment
+Vitré settings. Everything that varies between environments comes from the environment
 (see .env.example); production refuses to boot with development defaults.
 """
 
@@ -44,8 +44,9 @@ if render_host := env.str("RENDER_EXTERNAL_HOSTNAME", default=""):
 
 # Browser origin of the web app. The SPA reaches the API through a same-origin `/api` rewrite,
 # so the session cookie stays first-party; this origin is trusted for CSRF.
-WEB_ORIGIN = env.str("WEB_ORIGIN", default="http://localhost:5174").rstrip("/")
-CSRF_TRUSTED_ORIGINS = [WEB_ORIGIN]
+# Comma-separated: the web app can answer on more than one domain (e.g. while one is replaced).
+WEB_ORIGINS = [o.rstrip("/") for o in env.list("WEB_ORIGIN", default=["http://localhost:5174"])]
+CSRF_TRUSTED_ORIGINS = WEB_ORIGINS
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -109,7 +110,7 @@ TEMPLATES = [
 ]
 
 DATABASES = {
-    "default": env.db("DATABASE_URL", default="postgres://arara:arara@localhost:5436/arara"),
+    "default": env.db("DATABASE_URL", default="postgres://vitre:vitre@localhost:5436/vitre"),
 }
 DATABASES["default"]["CONN_MAX_AGE"] = env.int("DB_CONN_MAX_AGE", default=60)
 DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
@@ -175,7 +176,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Arara API",
+    "TITLE": "Vitré API",
     "DESCRIPTION": "Inventory, purchasing and point of sale for clothing stores.",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
