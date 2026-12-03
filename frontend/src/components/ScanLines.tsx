@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useState } from 'react';
 import { api } from '../lib/api';
 import type { Lookup } from '../lib/types';
@@ -92,7 +93,7 @@ export function ScanLines({
                 }
               />
               <Button variant="ghost" className="px-2 text-subtle" aria-label="Remover" onClick={() => onChange(lines.filter((l) => l !== line))}>
-                ✕
+                <X className="size-4" aria-hidden />
               </Button>
             </li>
           ))}

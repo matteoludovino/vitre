@@ -1,3 +1,4 @@
+import { Minus, Plus, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
@@ -275,16 +276,16 @@ function Till({ session, onClosed }: { session: CashSession; onClosed: (closed: 
                     </div>
                     <div className="flex items-center gap-1">
                       <Button variant="ghost" className="px-2" aria-label="Menos uma" onClick={() => setLines((ls) => setQuantity(ls, line.variant, line.quantity - 1))}>
-                        −
+                        <Minus className="size-4" aria-hidden />
                       </Button>
                       <span className="w-8 text-center tabular-nums">{line.quantity}</span>
                       <Button variant="ghost" className="px-2" aria-label="Mais uma" onClick={() => setLines((ls) => setQuantity(ls, line.variant, line.quantity + 1))}>
-                        +
+                        <Plus className="size-4" aria-hidden />
                       </Button>
                     </div>
                     <span className="w-24 text-right font-medium tabular-nums">{brlCents(lineCents(line))}</span>
                     <Button variant="ghost" className="px-2 text-subtle" aria-label="Tirar da venda" onClick={() => setLines((ls) => setQuantity(ls, line.variant, 0))}>
-                      ✕
+                      <X className="size-4" aria-hidden />
                     </Button>
                   </li>
                 ))}

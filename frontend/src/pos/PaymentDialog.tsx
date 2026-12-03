@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Alert, Button, cx, Dialog, Input, Select } from '../components/ui';
 import { api } from '../lib/api';
@@ -150,7 +151,7 @@ export function PaymentDialog({
               )}
               {(r.method === 'debit' || r.method === 'pix') && <span />}
               <Button variant="ghost" onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))} aria-label="Remover pagamento">
-                ✕
+                <X className="size-4" aria-hidden />
               </Button>
             </div>
           );
