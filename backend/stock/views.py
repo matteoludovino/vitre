@@ -98,13 +98,23 @@ class GridView(APIView):
             visible = [int(location)]
         sizes = list(product.size_grid.sizes.values_list("label", flat=True))
         quantities: dict[tuple[str, str], int] = {}
-        for color, size, quantity in StockLevel.objects.filter(
+        minimums: dict[tuple[str, str], int] = {}
+        for color, size, quantity, minimum in StockLevel.objects.filter(
             variant__product=product, location_id__in=visible
-        ).values_list("variant__color__name", "variant__size__label", "quantity"):
+        ).values_list("variant__color__name", "variant__size__label", "quantity", "min_quantity"):
             quantities[(color, size)] = quantities.get((color, size), 0) + quantity
+            minimums[(color, size)] = minimums.get((color, size), 0) + minimum
         # order_by() clears the model's default ordering, which DISTINCT would otherwise include.
         colors = list(product.variants.order_by("color__name").values_list("color__name", flat=True).distinct())
-        rows = [{"color": c, "quantities": [quantities.get((c, s), 0) for s in sizes]} for c in colors]
+        rows = [
+            {
+                "color": c,
+                "quantities": [quantities.get((c, s), 0) for s in sizes],
+                # Below the restock target, as the stock list's below_min (summed over the locations).
+                "below_min": [quantities.get((c, s), 0) < minimums.get((c, s), 0) for s in sizes],
+            }
+            for c in colors
+        ]
         return Response({"product": product.reference, "sizes": sizes, "rows": rows})
 
 

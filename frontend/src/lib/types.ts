@@ -190,7 +190,8 @@ export interface Movement {
 export interface Grid {
   product: string;
   sizes: string[];
-  rows: { color: string; quantities: number[] }[];
+  /** below_min: under the restock target there (quantity < minimum), cell by cell. */
+  rows: { color: string; quantities: number[]; below_min: boolean[] }[];
 }
 
 export type AdjustmentReason = 'damaged' | 'theft' | 'found' | 'error' | 'other';

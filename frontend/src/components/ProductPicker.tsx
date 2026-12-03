@@ -30,7 +30,7 @@ export function VariantGrid({
   const stockOf = (color: string, size: string) => {
     const row = grid.data?.rows.find((r) => r.color === color);
     const i = grid.data?.sizes.indexOf(size) ?? -1;
-    return row && i >= 0 ? row.quantities[i] : undefined;
+    return row && i >= 0 ? { quantity: row.quantities[i]!, low: row.below_min[i]! } : undefined;
   };
   return (
     <div className="overflow-x-auto">
@@ -73,13 +73,17 @@ export function VariantGrid({
                           })
                         }
                         className={cx(
-                          'h-11 w-14 rounded-lg border text-center tabular-nums enabled:hover:border-accent enabled:hover:bg-primary-soft',
+                          'h-11 w-14 rounded-lg border text-center font-medium tabular-nums transition enabled:hover:border-accent',
                           !variant.is_active && 'opacity-40',
-                          stock === 0 ? 'border-border text-muted' : 'border-border-strong text-foreground',
+                          stock === undefined || (stock.quantity > 0 && !stock.low)
+                            ? 'border-border-strong text-foreground enabled:hover:bg-primary-soft'
+                            : stock.quantity <= 0
+                              ? 'border-danger-border bg-danger-soft text-danger'
+                              : 'border-warning-border bg-warning-soft text-warning',
                         )}
-                        title={variant.sku}
+                        title={`${variant.sku}${stock ? ` · ${stock.quantity <= 0 ? 'esgotado' : stock.low ? 'abaixo do mínimo' : 'disponível'}` : ''}`}
                       >
-                        {stock ?? '·'}
+                        {stock?.quantity ?? '·'}
                       </button>
                     ) : (
                       <span className="block h-11 w-14" />
@@ -91,10 +95,24 @@ export function VariantGrid({
           ))}
         </tbody>
       </table>
-      {grid.data && <p className="mt-2 text-xs text-muted">Números: peças em estoque nesta loja.</p>}
+      {grid.data && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+          <span>Peças em estoque {locationId ? 'nesta loja' : 'nas suas lojas'}:</span>
+          <Legend className="border-border-strong bg-surface">disponível</Legend>
+          <Legend className="border-warning-border bg-warning-soft">abaixo do mínimo</Legend>
+          <Legend className="border-danger-border bg-danger-soft">esgotado</Legend>
+        </div>
+      )}
     </div>
   );
 }
+
+const Legend = ({ className, children }: { className: string; children: string }) => (
+  <span className="inline-flex items-center gap-1.5">
+    <span className={cx('size-3 rounded border', className)} aria-hidden />
+    {children}
+  </span>
+);
 
 /** Find a product by name or reference, then pick the SKU in its grid. */
 export function ProductPicker({

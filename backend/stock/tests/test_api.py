@@ -81,14 +81,20 @@ class TestReading:
         stock(owner, sku(shirt, "Preto", "M"), store, 3)
         stock(owner, sku(shirt, "Preto", "M"), other_store, 2)
         stock(owner, sku(shirt, "Branco", "GG"), store, 1)
+        # Restock targets: Preto M wants 4 in the store (has 3), Branco GG wants 1 (has 1).
+        StockLevel.objects.filter(variant=sku(shirt, "Preto", "M"), location=store).update(min_quantity=4)
+        StockLevel.objects.filter(variant=sku(shirt, "Branco", "GG"), location=store).update(min_quantity=1)
         grid = api_as(Role.OWNER).get("/api/stock/grid", {"product": shirt.pk}).json()
         assert grid["sizes"] == ["PP", "P", "M", "G", "GG"]
+        no, low = False, True
         assert grid["rows"] == [
-            {"color": "Branco", "quantities": [0, 0, 0, 0, 1]},
-            {"color": "Preto", "quantities": [0, 0, 5, 0, 0]},
+            {"color": "Branco", "quantities": [0, 0, 0, 0, 1], "below_min": [no, no, no, no, no]},
+            # 5 across both locations against a summed target of 4.
+            {"color": "Preto", "quantities": [0, 0, 5, 0, 0], "below_min": [no, no, no, no, no]},
         ]
         one_store = api_as(Role.OWNER).get("/api/stock/grid", {"product": shirt.pk, "location": store.pk}).json()
         assert one_store["rows"][1]["quantities"] == [0, 0, 3, 0, 0]
+        assert one_store["rows"][1]["below_min"] == [no, no, low, no, no]
 
     def test_restock_targets(
         self, api_as: Callable[..., APIClient], owner: User, shirt: Product, store: Location
