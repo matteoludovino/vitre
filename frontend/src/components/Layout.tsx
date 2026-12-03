@@ -3,16 +3,17 @@ import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-route
 import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 import { navFor } from './nav';
+import { ThemeToggle } from './ThemeToggle';
 
 function LocationPicker() {
   const { me, location, setLocation } = useSession();
-  if (me.locations.length <= 1) return location ? <p className="truncate px-2 text-xs text-stone-500">{location.name}</p> : null;
+  if (me.locations.length <= 1) return location ? <p className="truncate px-2 text-xs text-muted">{location.name}</p> : null;
   return (
     <select
       aria-label="Loja"
       value={location?.id ?? ''}
       onChange={(e) => setLocation(Number(e.target.value))}
-      className="w-full rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-sm"
+      className="w-full rounded-lg border border-border-strong bg-surface px-2 py-1.5 text-sm"
     >
       {me.locations.map((l) => (
         <option key={l.id} value={l.id}>
@@ -39,8 +40,8 @@ export function Layout() {
   });
   return (
     <div className="flex min-h-screen">
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-stone-200 bg-white px-4 py-6 md:flex print:hidden">
-        <p className="px-2 text-xl font-bold tracking-tight text-brand-700">Vitré</p>
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-surface px-4 py-6 md:flex print:hidden">
+        <p className="px-2 text-xl font-bold tracking-tight text-accent">Vitré</p>
         <div className="mt-3">
           <LocationPicker />
         </div>
@@ -50,33 +51,34 @@ export function Layout() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-brand-50 text-brand-700' : 'text-stone-600 hover:bg-stone-100'}`
+                `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-primary-soft text-primary-soft-foreground' : 'text-muted hover:bg-surface-muted'}`
               }
             >
               {item.label}
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-stone-200 pt-4">
-          <p className="truncate px-2 text-sm font-medium text-stone-800">{me.name}</p>
-          <p className="px-2 text-xs text-stone-500">{me.role_label}</p>
+        <div className="border-t border-border pt-4">
+          <p className="truncate px-2 text-sm font-medium text-foreground">{me.name}</p>
+          <p className="px-2 text-xs text-muted">{me.role_label}</p>
+          <ThemeToggle className="mt-3 ml-2" />
           <button
             type="button"
             onClick={() => signOut.mutate()}
-            className="mt-3 w-full rounded-lg px-2 py-1.5 text-left text-sm text-stone-600 hover:bg-stone-100"
+            className="mt-3 w-full rounded-lg px-2 py-1.5 text-left text-sm text-muted hover:bg-surface-muted"
           >
             Sair
           </button>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-3 border-b border-stone-200 bg-white px-4 py-3 md:hidden print:hidden">
-          <span className="font-bold text-brand-700">Vitré</span>
+        <header className="flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3 md:hidden print:hidden">
+          <span className="font-bold text-accent">Vitré</span>
           <div className="flex gap-2">
             <LocationPicker />
             <select
               aria-label="Navegação"
-              className="rounded border border-stone-300 px-2 py-1 text-sm"
+              className="rounded border border-border-strong bg-surface px-2 py-1 text-sm"
               onChange={(e) => navigate(e.target.value)}
               value={current}
             >
@@ -89,7 +91,7 @@ export function Layout() {
                 </option>
               ))}
             </select>
-            <button type="button" onClick={() => signOut.mutate()} className="rounded px-2 py-1 text-sm text-stone-600 hover:bg-stone-100">
+            <button type="button" onClick={() => signOut.mutate()} className="rounded px-2 py-1 text-sm text-muted hover:bg-surface-muted">
               Sair
             </button>
           </div>
@@ -107,5 +109,5 @@ export function Home() {
   const { can } = useSession();
   // Owners and managers start at the numbers; everyone else at their first tool (the till, stock).
   const first = can('reports.sales') ? { to: '/relatorios' } : navFor(can)[0];
-  return first ? <Navigate to={first.to} /> : <p className="text-sm text-stone-500">Nenhuma área disponível para o seu perfil.</p>;
+  return first ? <Navigate to={first.to} /> : <p className="text-sm text-muted">Nenhuma área disponível para o seu perfil.</p>;
 }

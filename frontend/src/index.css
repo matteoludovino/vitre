@@ -1,13 +1,156 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Scarlet macaw red */
-  --color-brand-50: #fdf2ef;
-  --color-brand-100: #fbe0d8;
-  --color-brand-500: #d9482b;
-  --color-brand-600: #bf3a20;
-  --color-brand-700: #9c2f1a;
+/*
+ * Vitré's visual identity: operational precision with editorial restraint. Blue is kept for main
+ * actions, the active navigation and the brand; everything else is neutral. Components use only
+ * the semantic tokens below (bg-surface, text-muted, border-border, bg-primary...), never raw
+ * colours, so the dark theme is a second set of values, not a second set of classes. The theme is
+ * <html data-theme="light|dark">, set before paint by the script in index.html and kept in
+ * localStorage (src/lib/theme.ts). src/theme-contrast.test.ts checks every text pair below.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+
+  --background: #f6f7fa;
+  --surface: #ffffff;
+  --surface-muted: #eef1f6;
+  --foreground: #101b32;
+  /* #64748B, as proposed, has 4.2:1 on surface-muted; this one has 5.0:1 (WCAG AA for text). */
+  --muted: #5b687c;
+  /* Icons and decoration only, never text. */
+  --subtle: #94a3b8;
+  --border: #e3e7ef;
+  --border-strong: #cdd4e0;
+
+  /* Filled actions. */
+  --primary: #315be8;
+  --primary-hover: #2449c9;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e9efff;
+  --primary-soft-foreground: #315be8;
+  /* Blue as text, icons and chart marks. */
+  --accent: #315be8;
+  --ring: #315be8;
+
+  /*
+   * The proposed semantic colours (#16A34A, #D97706, #DC2626) read at 3.2–4.8:1 as text on light
+   * backgrounds: text uses the darker steps of the same hues.
+   */
+  --success: #15803d;
+  --success-soft: #edf8f0;
+  --success-border: #bbe5c8;
+  --warning: #b45309;
+  --warning-soft: #fef3e2;
+  --warning-border: #f6d9a8;
+  --danger: #b91c1c;
+  --danger-soft: #fdecec;
+  --danger-border: #f5c2c2;
+  --info: #315be8;
+  --info-soft: #e9efff;
+  --info-border: #c7d5ff;
+
+  --overlay: rgb(16 27 50 / 0.45);
 }
 
-body { font-variant-numeric: tabular-nums; }
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0d111b;
+  --surface: #161d2b;
+  --surface-muted: #1e2738;
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+  --subtle: #64748b;
+  --border: #293244;
+  --border-strong: #36415a;
+
+  /* White on the proposed #648CFF is 3.1:1: buttons keep a deeper blue, text uses #648CFF. */
+  --primary: #3d66ee;
+  --primary-hover: #2f56db;
+  --primary-foreground: #ffffff;
+  --primary-soft: #23345a;
+  /* #648CFF is 3.9:1 on primary-soft. */
+  --primary-soft-foreground: #8faeff;
+  --accent: #648cff;
+  --ring: #648cff;
+
+  --success: #4ade80;
+  --success-soft: #12301f;
+  --success-border: #1f5a35;
+  --warning: #fbbf24;
+  --warning-soft: #3a2a0e;
+  --warning-border: #6b4e12;
+  --danger: #f87171;
+  --danger-soft: #3b1719;
+  --danger-border: #7a2a2e;
+  --info: #8faeff;
+  --info-soft: #23345a;
+  --info-border: #344c80;
+
+  --overlay: rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* The palette itself, for the brand. */
+  --color-vitre-blue: #315be8;
+  --color-midnight: #101b32;
+  --color-accent-blue: #648cff;
+  --color-ice-blue: #e9efff;
+  --color-graphite: #252a34;
+  --color-cloud: #f6f7fa;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-border: var(--info-border);
+  --color-overlay: var(--overlay);
+}
+
+/*
+ * Figures line up in number columns and fields (prices, quantities, totals). Not on the whole page:
+ * Inter's tabular figures also widen hyphens ("E-mail" would read "E - mail", "PC-000006"
+ * "PC - 000006").
+ */
+:is(td, th).text-right,
+input,
+output {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
