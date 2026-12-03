@@ -1,4 +1,5 @@
-import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
+import { CircleAlert, CircleCheck, Info, TrendingDown, TrendingUp, TriangleAlert, X } from 'lucide-react';
+import { signedPercent } from '../lib/period';
 import { type ButtonHTMLAttributes, type ComponentProps, type ReactNode, useEffect, useId, useRef } from 'react';
 
 export const cx = (...classes: (string | false | null | undefined)[]) => classes.filter(Boolean).join(' ');
@@ -224,12 +225,44 @@ export function Tabs<T extends string>({
   );
 }
 
-/** A labelled figure for a summary row. */
-export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
+/**
+ * A labelled figure for a summary row. `change` compares it with the previous period; `good` says
+ * which direction is good news (fewer returns are).
+ */
+export function Stat({
+  label,
+  value,
+  hint,
+  change,
+  good = 'up',
+}: {
+  label: string;
+  value: ReactNode;
+  hint?: ReactNode;
+  change?: number | null;
+  good?: 'up' | 'down';
+}) {
+  const better = change != null && change !== 0 && (change > 0) === (good === 'up');
+  const Trend = change == null || change === 0 ? null : change > 0 ? TrendingUp : TrendingDown;
   return (
     <div className="rounded-xl border border-border bg-surface px-5 py-4 shadow-xs">
       <p className="text-sm text-muted">{label}</p>
       <p className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground tabular-nums">{value}</p>
+      {change !== undefined && (
+        <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs">
+          {change === null ? (
+            <span className="text-muted">sem base no período anterior</span>
+          ) : (
+            <>
+              <span className={cx('inline-flex items-center gap-1 font-semibold tabular-nums', change === 0 ? 'text-muted' : better ? 'text-success' : 'text-danger')}>
+                {Trend && <Trend className="size-3.5" aria-hidden />}
+                {signedPercent(change)}
+              </span>
+              <span className="text-muted">vs. período anterior</span>
+            </>
+          )}
+        </p>
+      )}
       {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
     </div>
   );

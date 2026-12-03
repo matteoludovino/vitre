@@ -5,6 +5,7 @@ import { Alert, Badge, Button, Card, Empty, ErrorAlert, Field, Input, Loading, P
 import { api, qs } from '../lib/api';
 import { day as dayLabel, int, percent, today } from '../lib/format';
 import { brl, toCents } from '../lib/money';
+import { change, previousPeriod } from '../lib/period';
 import { useSession } from '../lib/session';
 import type { Lookup } from '../lib/types';
 
@@ -108,17 +109,24 @@ const period = (f: Filters) => ({ from: f.from, to: f.to, location: f.location |
 
 function Sales({ filters }: { filters: Filters }) {
   const report = useReport<{ days: DayTotals[]; total: DayTotals }>('sales', period(filters));
+  // The same number of days just before, for the comparison under each figure.
+  const before = useReport<{ total: DayTotals }>('sales', period({ ...filters, ...previousPeriod(filters.from, filters.to) }));
   if (report.isPending) return <Loading />;
   if (report.error) return <ErrorAlert error={report.error} />;
   const { days, total } = report.data;
   const margin = total.margin !== undefined;
+  const prev = before.data?.total;
+  const vs = (key: 'net' | 'average_ticket' | 'returns' | 'margin') =>
+    prev ? change(toCents(total[key] ?? '0'), toCents(prev[key] ?? '0')) : undefined;
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Vendas líquidas" value={brl(total.net)} hint={`${int(total.sales)} vendas · ${int(total.units)} peças`} />
-        <Stat label="Ticket médio" value={brl(total.average_ticket)} hint={`descontos ${brl(total.discounts)}`} />
-        <Stat label="Devoluções" value={brl(total.returns)} />
-        {margin && <Stat label="Margem bruta" value={brl(total.margin)} hint={`${percent(total.margin_percent)} · CMV ${brl(total.cogs)}`} />}
+        <Stat label="Vendas líquidas" value={brl(total.net)} change={vs('net')} hint={`${int(total.sales)} vendas · ${int(total.units)} peças`} />
+        <Stat label="Ticket médio" value={brl(total.average_ticket)} change={vs('average_ticket')} hint={`descontos ${brl(total.discounts)}`} />
+        <Stat label="Devoluções" value={brl(total.returns)} change={vs('returns')} good="down" />
+        {margin && (
+          <Stat label="Margem bruta" value={brl(total.margin)} change={vs('margin')} hint={`${percent(total.margin_percent)} · CMV ${brl(total.cogs)}`} />
+        )}
       </div>
       <Card>
         <h2 className="mb-1 font-medium text-foreground">Vendas líquidas por dia</h2>
