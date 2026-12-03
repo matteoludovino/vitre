@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -6,6 +7,8 @@ import { defineConfig } from 'vite';
 // production (a Vercel rewrite): the session cookie stays first-party and SameSite works.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // The contrast test reads index.css as text (?raw); Vitest skips CSS files unless included.
+  test: { css: { include: [/index\.css/] } },
   server: {
     port: 5174,
     strictPort: true,
