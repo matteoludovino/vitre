@@ -1,9 +1,10 @@
+import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 import { type ButtonHTMLAttributes, type ComponentProps, type ReactNode, useEffect, useId, useRef } from 'react';
 
 export const cx = (...classes: (string | false | null | undefined)[]) => classes.filter(Boolean).join(' ');
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'soft' | 'danger' | 'ghost';
   busy?: boolean;
 };
 
@@ -14,9 +15,10 @@ export function Button({ variant = 'primary', busy, className, children, disable
       type={type}
       disabled={disabled || busy}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
         variant === 'primary' && 'bg-primary text-primary-foreground hover:bg-primary-hover',
         variant === 'secondary' && 'border border-border-strong bg-surface text-foreground hover:bg-surface-muted',
+        variant === 'soft' && 'bg-primary-soft text-primary-soft-foreground hover:brightness-95 dark:hover:brightness-125',
         variant === 'danger' && 'border border-danger-border bg-surface text-danger hover:bg-danger-soft',
         variant === 'ghost' && 'text-muted hover:bg-surface-muted',
         className,
@@ -28,7 +30,7 @@ export function Button({ variant = 'primary', busy, className, children, disable
 }
 
 const control =
-  'rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm shadow-xs focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:bg-surface-muted';
+  'rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm text-foreground shadow-xs transition duration-150 placeholder:text-muted focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:bg-surface-muted';
 
 /** A labelled control: the label is tied to the input by id (clickable, read by screen readers). */
 export function Field({ label, hint, children }: { label: string; hint?: ReactNode; children: (id: string) => ReactNode }) {
@@ -87,7 +89,7 @@ export function Dialog({
     <dialog
       ref={ref}
       onClose={onClose}
-      className={cx('m-auto w-full rounded-2xl bg-surface p-0 text-foreground shadow-xl backdrop:bg-overlay', wide ? 'max-w-3xl' : 'max-w-lg')}
+      className={cx('m-auto w-full rounded-xl border border-border bg-surface p-0 text-foreground shadow-xl backdrop:bg-overlay', wide ? 'max-w-3xl' : 'max-w-lg')}
     >
       {open && (
         <div className="p-6">
@@ -96,10 +98,10 @@ export function Dialog({
             <button
               type="button"
               onClick={onClose}
-              className="rounded p-1 text-muted hover:bg-surface-muted hover:text-foreground"
+              className="-m-1 rounded-lg p-1.5 text-muted transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               aria-label="Fechar"
             >
-              ✕
+              <X className="size-4.5" aria-hidden />
             </button>
           </div>
           {children}
@@ -109,19 +111,23 @@ export function Dialog({
   );
 }
 
+const ALERT_ICON = { error: CircleAlert, warning: TriangleAlert, info: Info, success: CircleCheck };
+
 export function Alert({ tone = 'error', children }: { tone?: 'error' | 'warning' | 'info' | 'success'; children: ReactNode }) {
+  const Icon = ALERT_ICON[tone];
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
       className={cx(
-        'rounded-lg border px-3 py-2 text-sm',
+        'flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-sm',
         tone === 'error' && 'border-danger-border bg-danger-soft text-danger',
         tone === 'warning' && 'border-warning-border bg-warning-soft text-warning',
         tone === 'info' && 'border-info-border bg-info-soft text-info',
         tone === 'success' && 'border-success-border bg-success-soft text-success',
       )}
     >
-      {children}
+      <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }
@@ -133,7 +139,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">{title}</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-foreground">{title}</h1>
         {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -142,7 +148,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
 }
 
 export const Card = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <div className={cx('rounded-2xl border border-border bg-surface p-5 shadow-xs', className)}>{children}</div>
+  <div className={cx('rounded-xl border border-border bg-surface p-5 shadow-xs', className)}>{children}</div>
 );
 
 const BADGE = {
@@ -156,7 +162,7 @@ const BADGE = {
 
 export function Badge({ children, tone = 'neutral' }: { children: ReactNode; tone?: keyof typeof BADGE }) {
   return (
-    <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap', BADGE[tone])}>
+    <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap', BADGE[tone])}>
       {children}
     </span>
   );
@@ -173,16 +179,16 @@ export function Table({ head, children, num = [] }: { head: ReactNode[]; childre
   return (
     <div className="overflow-x-auto rounded-xl border border-border bg-surface">
       <table className="w-full text-sm">
-        <thead className="border-b border-border bg-surface-muted text-left text-xs font-medium tracking-wide text-muted uppercase">
+        <thead className="border-b border-border bg-surface-muted/60 text-left text-xs font-medium text-muted">
           <tr>
             {head.map((label, i) => (
-              <th key={i} className={cx('px-3 py-2 whitespace-nowrap', num.includes(i) && 'text-right')}>
+              <th key={i} className={cx('px-4 py-2.5 whitespace-nowrap', num.includes(i) && 'text-right')}>
                 {label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border [&_td]:px-3 [&_td]:py-2">{children}</tbody>
+        <tbody className="divide-y divide-border [&_td]:px-4 [&_td]:py-3 [&_tr]:transition-colors max-md:[&_td]:whitespace-nowrap [&_td_button]:-my-1.5 [&_td_button]:min-h-8 [&_td_button]:py-1">{children}</tbody>
       </table>
     </div>
   );
@@ -198,7 +204,7 @@ export function Tabs<T extends string>({
   options: { value: T; label: string }[];
 }) {
   return (
-    <div role="tablist" className="mb-5 flex flex-wrap gap-1 border-b border-border">
+    <div role="tablist" className="mb-5 flex gap-1 overflow-x-auto border-b border-border [scrollbar-width:none]">
       {options.map((o) => (
         <button
           key={o.value}
@@ -207,7 +213,7 @@ export function Tabs<T extends string>({
           aria-selected={o.value === value}
           onClick={() => onChange(o.value)}
           className={cx(
-            '-mb-px border-b-2 px-3 py-2 text-sm font-medium',
+            '-mb-px shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap transition duration-150',
             o.value === value ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-foreground',
           )}
         >
@@ -221,9 +227,9 @@ export function Tabs<T extends string>({
 /** A labelled figure for a summary row. */
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-border bg-surface px-4 py-3">
-      <p className="text-xs font-medium text-muted">{label}</p>
-      <p className="mt-1 text-xl font-semibold text-foreground tabular-nums">{value}</p>
+    <div className="rounded-xl border border-border bg-surface px-5 py-4 shadow-xs">
+      <p className="text-sm text-muted">{label}</p>
+      <p className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground tabular-nums">{value}</p>
       {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
     </div>
   );
