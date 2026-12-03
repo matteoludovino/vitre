@@ -102,9 +102,9 @@ export function PaymentDialog({
           if (ready && !busy) submit();
         }}
       >
-        <div className="flex items-baseline justify-between rounded-xl bg-stone-50 px-4 py-3">
-          <span className="text-sm text-stone-600">Total da venda</span>
-          <span className="text-2xl font-semibold text-stone-900">{brlCents(total)}</span>
+        <div className="flex items-baseline justify-between rounded-xl bg-surface-muted px-4 py-3">
+          <span className="text-sm text-muted">Total da venda</span>
+          <span className="text-2xl font-semibold text-foreground">{brlCents(total)}</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {(Object.keys(METHOD_LABEL) as PaymentMethod[]).map((m) => (
@@ -116,20 +116,20 @@ export function PaymentDialog({
         {rows.map((r) => {
           const change = r.method === 'cash' && r.tendered ? cents(r.tendered) - cents(r.amount) : 0;
           return (
-            <div key={r.key} className="grid gap-2 rounded-xl border border-stone-200 p-3 sm:grid-cols-[8rem_1fr_1fr_auto] sm:items-end">
-              <p className="text-sm font-medium text-stone-800 sm:pb-2">{METHOD_LABEL[r.method]}</p>
-              <label className="text-xs text-stone-500">
+            <div key={r.key} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-[8rem_1fr_1fr_auto] sm:items-end">
+              <p className="text-sm font-medium text-foreground sm:pb-2">{METHOD_LABEL[r.method]}</p>
+              <label className="text-xs text-muted">
                 Valor
                 <Input inputMode="decimal" value={r.amount} onChange={(e) => update(r.key, { amount: e.target.value })} autoFocus />
               </label>
               {r.method === 'cash' && (
-                <label className="text-xs text-stone-500">
-                  Recebido {change > 0 && <span className="font-medium text-emerald-700">· troco {brlCents(change)}</span>}
+                <label className="text-xs text-muted">
+                  Recebido {change > 0 && <span className="font-medium text-success">· troco {brlCents(change)}</span>}
                   <Input inputMode="decimal" value={r.tendered} placeholder="o valor exato" onChange={(e) => update(r.key, { tendered: e.target.value })} />
                 </label>
               )}
               {r.method === 'credit' && (
-                <label className="text-xs text-stone-500">
+                <label className="text-xs text-muted">
                   Parcelas
                   <Select value={r.installments} onChange={(e) => update(r.key, { installments: Number(e.target.value) })}>
                     {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
@@ -141,10 +141,10 @@ export function PaymentDialog({
                 </label>
               )}
               {r.method === 'store_credit' && (
-                <label className="text-xs text-stone-500">
+                <label className="text-xs text-muted">
                   Código do vale
-                  {r.credit && <span className="font-medium text-emerald-700"> · saldo {brlCents(toCents(r.credit.balance))}</span>}
-                  {r.credit === null && <span className="font-medium text-red-700"> · não encontrado</span>}
+                  {r.credit && <span className="font-medium text-success"> · saldo {brlCents(toCents(r.credit.balance))}</span>}
+                  {r.credit === null && <span className="font-medium text-danger"> · não encontrado</span>}
                   <Input value={r.code} onChange={(e) => update(r.key, { code: e.target.value.toUpperCase(), credit: undefined })} onBlur={() => checkCredit(r)} />
                 </label>
               )}
@@ -155,7 +155,7 @@ export function PaymentDialog({
             </div>
           );
         })}
-        <p className={cx('text-right text-sm', remaining === 0 ? 'text-emerald-700' : 'text-stone-700')}>
+        <p className={cx('text-right text-sm', remaining === 0 ? 'text-success' : 'text-foreground')}>
           {remaining > 0 ? `Falta ${brlCents(remaining)}` : remaining < 0 ? `Passou ${brlCents(-remaining)}: ajuste os valores` : 'Pagamento completo'}
         </p>
         {cashShort && <Alert tone="warning">O valor recebido em dinheiro é menor que o pago em dinheiro.</Alert>}

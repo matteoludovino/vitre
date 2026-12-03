@@ -121,8 +121,8 @@ function Sales({ filters }: { filters: Filters }) {
         {margin && <Stat label="Margem bruta" value={brl(total.margin)} hint={`${percent(total.margin_percent)} · CMV ${brl(total.cogs)}`} />}
       </div>
       <Card>
-        <h2 className="mb-1 font-medium text-stone-900">Vendas líquidas por dia</h2>
-        <p className="mb-4 text-xs text-stone-500">Dias sem venda ficam vazios. Passe o mouse numa coluna para ver o valor.</p>
+        <h2 className="mb-1 font-medium text-foreground">Vendas líquidas por dia</h2>
+        <p className="mb-4 text-xs text-muted">Dias sem venda ficam vazios. Passe o mouse numa coluna para ver o valor.</p>
         <DailyColumns days={days} from={filters.from} to={filters.to} />
       </Card>
       {days.length ? (
@@ -198,8 +198,8 @@ function DailyColumns({ days, from, to }: { days: DayTotals[]; from: string; to:
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="block" role="img" aria-label="Vendas líquidas por dia">
         {scale.map((v) => (
           <g key={v}>
-            <line x1={left} x2={width - 8} y1={y(v)} y2={y(v)} stroke="#e7e5e4" strokeWidth={1} />
-            <text x={left - 6} y={y(v) + 4} textAnchor="end" className="fill-stone-500 text-[11px]">
+            <line x1={left} x2={width - 8} y1={y(v)} y2={y(v)} stroke="var(--border)" strokeWidth={1} />
+            <text x={left - 6} y={y(v) + 4} textAnchor="end" className="fill-muted text-[11px]">
               {top >= 10_000 ? compact.format(v) : int(v)}
             </text>
           </g>
@@ -214,11 +214,11 @@ function DailyColumns({ days, from, to }: { days: DayTotals[]; from: string; to:
               {h > 0 && (
                 <path
                   d={`M${x},${y(0)} v${-(h - r)} q0,${-r} ${r},${-r} h${bar - 2 * r} q${r},0 ${r},${r} v${h - r} z`}
-                  className={hover === i ? 'fill-brand-700' : 'fill-brand-600'}
+                  className={hover === i ? 'fill-accent' : 'fill-accent/75'}
                 />
               )}
               {i % every === 0 && (
-                <text x={left + i * band + band / 2} y={height - 6} textAnchor="middle" className="fill-stone-500 text-[11px]">
+                <text x={left + i * band + band / 2} y={height - 6} textAnchor="middle" className="fill-muted text-[11px]">
                   {d.day.slice(8, 10)}/{d.day.slice(5, 7)}
                 </text>
               )}
@@ -228,16 +228,16 @@ function DailyColumns({ days, from, to }: { days: DayTotals[]; from: string; to:
       </svg>
       {current && hover !== null && (
         <div
-          className="pointer-events-none absolute top-0 z-10 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs shadow-md"
+          className="pointer-events-none absolute top-0 z-10 rounded-lg border border-border bg-surface px-3 py-2 text-xs shadow-md"
           style={{ left: `${((left + hover * band + band / 2) / width) * 100}%`, transform: 'translateX(-50%)' }}
         >
-          <p className="font-medium text-stone-900">{dayLabel(current.day)}</p>
+          <p className="font-medium text-foreground">{dayLabel(current.day)}</p>
           {current.data ? (
-            <p className="text-stone-600">
+            <p className="text-muted">
               {brl(current.data.net)} · {current.data.sales} venda(s)
             </p>
           ) : (
-            <p className="text-stone-500">Sem vendas</p>
+            <p className="text-muted">Sem vendas</p>
           )}
         </div>
       )}
@@ -258,19 +258,19 @@ function People({ filters }: { filters: Filters }) {
       <Table head={['Vendedor(a)', 'Vendas', 'Líquido', 'Ticket médio']} num={[1, 2, 3]}>
         {report.data.map((r) => (
           <tr key={r.salesperson ?? 0}>
-            <td className={r.salesperson ? 'font-medium' : 'text-stone-500'}>{r.name}</td>
+            <td className={r.salesperson ? 'font-medium' : 'text-muted'}>{r.name}</td>
             <td className="text-right">{r.sales}</td>
             <td className="text-right">{brl(r.net)}</td>
             <td className="text-right">{brl(r.average_ticket)}</td>
           </tr>
         ))}
       </Table>
-      <p className="text-xs text-stone-500">Devoluções descontam de quem fez a venda original.</p>
+      <p className="text-xs text-muted">Devoluções descontam de quem fez a venda original.</p>
     </div>
   );
 }
 
-const CLASS_TONE = { A: 'green', B: 'amber', C: 'neutral' } as const;
+const CLASS_TONE = { A: 'success', B: 'warning', C: 'neutral' } as const;
 
 function Abc({ filters }: { filters: Filters }) {
   const report = useReport<
@@ -282,7 +282,7 @@ function Abc({ filters }: { filters: Filters }) {
   const count = (k: string) => report.data.filter((r) => r.class === k).length;
   return (
     <div className="space-y-3">
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         Classe A: os {count('A')} produtos que fazem 80% da receita. B: os {count('B')} seguintes até 95%. C: os {count('C')} restantes.
       </p>
       <Table head={['', 'Referência', 'Produto', 'Peças', 'Receita líquida', 'Participação', 'Acumulado']} num={[3, 4, 5, 6]}>
@@ -324,8 +324,8 @@ function SizeColor({ filters }: { filters: Filters }) {
           {product ? 'Trocar produto' : 'Escolher produto'}
         </Button>
         {product && (
-          <span className="text-sm text-stone-700">
-            {product.name} <span className="text-stone-500">· {product.reference}</span>
+          <span className="text-sm text-foreground">
+            {product.name} <span className="text-muted">· {product.reference}</span>
           </span>
         )}
       </div>
@@ -342,25 +342,25 @@ function SizeColor({ filters }: { filters: Filters }) {
               <tr>
                 <th />
                 {report.data.sizes.map((s) => (
-                  <th key={s} className="px-2 py-1 text-center font-medium text-stone-600">
+                  <th key={s} className="px-2 py-1 text-center font-medium text-muted">
                     {s}
                   </th>
                 ))}
-                <th className="px-2 text-right font-medium text-stone-600">Total</th>
+                <th className="px-2 text-right font-medium text-muted">Total</th>
               </tr>
             </thead>
             <tbody>
               {report.data.rows.map((row) => (
                 <tr key={row.color}>
-                  <th className="py-1 pr-3 text-left font-medium text-stone-700">{row.color}</th>
+                  <th className="py-1 pr-3 text-left font-medium text-foreground">{row.color}</th>
                   {row.units.map((u, i) => (
                     <td key={i} className="p-0.5">
                       {/* One hue, light to dark with the units sold; the number is always printed. */}
                       <div
                         className="flex h-10 w-14 items-center justify-center rounded-md tabular-nums"
                         style={{
-                          background: u > 0 ? `color-mix(in oklab, var(--color-brand-600) ${12 + (u / max) * 70}%, white)` : '#f5f5f4',
-                          color: u / max > 0.8 ? 'white' : '#292524', // dark text until the fill is dark enough
+                          // Capped at 58% blue so the theme's text colour reads on every cell (≥ 4.5:1).
+                          background: u > 0 ? `color-mix(in oklab, var(--accent) ${8 + (u / max) * 50}%, var(--surface))` : 'var(--surface-muted)',
                         }}
                         title={`${row.color} ${report.data.sizes[i]}: ${u} peça(s)`}
                       >
@@ -372,7 +372,7 @@ function SizeColor({ filters }: { filters: Filters }) {
                 </tr>
               ))}
               <tr>
-                <th className="pt-2 pr-3 text-left font-medium text-stone-700">Total</th>
+                <th className="pt-2 pr-3 text-left font-medium text-foreground">Total</th>
                 {report.data.by_size.map((u, i) => (
                   <td key={i} className="pt-2 text-center font-medium">
                     {u}
@@ -426,11 +426,11 @@ function Valuation({ location }: { location: string }) {
               ] as const
             ).map(([title, rows]) => (
               <Card key={title}>
-                <h3 className="mb-2 text-xs font-medium text-stone-500">{title}</h3>
+                <h3 className="mb-2 text-xs font-medium text-muted">{title}</h3>
                 <div className="space-y-1 text-sm">
                   {rows.map(([name, value]) => (
                     <p key={name} className="flex justify-between gap-4">
-                      <span className="text-stone-600">{name}</span>
+                      <span className="text-muted">{name}</span>
                       <span className="tabular-nums">{brl(value)}</span>
                     </p>
                   ))}
@@ -482,10 +482,10 @@ function Turnover({ filters }: { filters: Filters }) {
             <td className="text-right">{r.in_stock}</td>
             <td className="text-right">
               {r.coverage_days === null ? (
-                <span className="text-stone-400">sem venda</span>
+                <span className="text-muted">sem venda</span>
               ) : (
                 <>
-                  {r.coverage_days < 7 && <Badge tone="red">acabando</Badge>} {r.coverage_days} dias
+                  {r.coverage_days < 7 && <Badge tone="danger">acabando</Badge>} {r.coverage_days} dias
                 </>
               )}
             </td>
@@ -495,7 +495,7 @@ function Turnover({ filters }: { filters: Filters }) {
           </tr>
         ))}
       </Table>
-      <p className="text-xs text-stone-500">
+      <p className="text-xs text-muted">
         Cobertura: quantos dias o estoque de hoje dura no ritmo de venda do período. Giro: CMV ÷ estoque médio a custo no período.
       </p>
     </div>
@@ -542,7 +542,7 @@ function Stale({ location }: { location: string }) {
               </tr>
             ))}
           </Table>
-          <p className="text-xs text-stone-500">Candidatos a remarcação ou a transferência para a loja onde ainda vendem.</p>
+          <p className="text-xs text-muted">Candidatos a remarcação ou a transferência para a loja onde ainda vendem.</p>
         </>
       )}
     </div>

@@ -84,11 +84,11 @@ function Levels({ locationId }: { locationId: number }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
         <Input className="w-64" placeholder="SKU, referência ou nome" value={q} onChange={(e) => setQ(e.target.value)} />
-        <label className="inline-flex items-center gap-2 text-sm text-stone-700">
+        <label className="inline-flex items-center gap-2 text-sm text-foreground">
           <input type="checkbox" checked={belowMin} onChange={(e) => setBelowMin(e.target.checked)} />
           Só abaixo do mínimo
         </label>
-        {levels.data && <span className="text-sm text-stone-500">{levels.data.count} SKU(s)</span>}
+        {levels.data && <span className="text-sm text-muted">{levels.data.count} SKU(s)</span>}
       </div>
       {levels.isPending ? (
         <Loading />
@@ -108,7 +108,7 @@ function Levels({ locationId }: { locationId: number }) {
               <td>{l.color}</td>
               <td>{l.size}</td>
               <td className="text-right font-medium">
-                {l.below_min && <Badge tone="amber">baixo</Badge>} {l.quantity}
+                {l.below_min && <Badge tone="warning">baixo</Badge>} {l.quantity}
               </td>
               <td className="text-right">{l.min_quantity}</td>
               <td className="text-right">{l.max_quantity ?? '—'}</td>
@@ -185,7 +185,7 @@ function Ledger({ locationId }: { locationId: number }) {
             </option>
           ))}
         </Select>
-        <p className="text-sm text-stone-500">O razão só cresce: nada é editado ou apagado, um erro se corrige com outro lançamento.</p>
+        <p className="text-sm text-muted">O razão só cresce: nada é editado ou apagado, um erro se corrige com outro lançamento.</p>
       </div>
       {movements.isPending ? (
         <Loading />
@@ -200,16 +200,16 @@ function Ledger({ locationId }: { locationId: number }) {
               <td className="whitespace-nowrap">{dateTime(m.created_at)}</td>
               <td>
                 {m.kind_label}
-                {m.reason && <span className="text-stone-500"> · {REASONS[m.reason as AdjustmentReason] ?? m.reason}</span>}
+                {m.reason && <span className="text-muted"> · {REASONS[m.reason as AdjustmentReason] ?? m.reason}</span>}
               </td>
               <td className="font-mono text-xs">{m.sku}</td>
-              <td className={`text-right font-medium ${m.quantity_delta < 0 ? 'text-red-700' : 'text-emerald-700'}`}>
+              <td className={`text-right font-medium ${m.quantity_delta < 0 ? 'text-danger' : 'text-success'}`}>
                 {signed(m.quantity_delta)}
               </td>
               <td className="text-right">{m.balance_after}</td>
               {costs && <td className="text-right">{brl(m.value_delta)}</td>}
               <td>{m.created_by}</td>
-              <td className="max-w-48 truncate text-stone-500" title={m.note}>
+              <td className="max-w-48 truncate text-muted" title={m.note}>
                 {m.note}
               </td>
             </tr>
@@ -243,7 +243,7 @@ function Adjustment({ locationId, onDone }: { locationId: number; onDone: () => 
   });
   return (
     <Card className="max-w-3xl space-y-4">
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         Quantidade positiva para peças encontradas (entram pelo custo médio), negativa para as que faltam (saem para
         perdas).
       </p>

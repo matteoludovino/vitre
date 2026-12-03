@@ -73,12 +73,12 @@ export function ScanLines({
       </div>
       {error && <Alert>{error}</Alert>}
       {lines.length > 0 && (
-        <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200">
+        <ul className="divide-y divide-border rounded-xl border border-border">
           {lines.map((line) => (
             <li key={line.item.id} className="flex flex-wrap items-center gap-3 px-3 py-2 text-sm">
               <span className="min-w-0 flex-1">
-                {line.item.product.name} <span className="text-stone-500">{line.item.color} · {line.item.size}</span>
-                <span className="block font-mono text-xs text-stone-500">{line.item.sku}</span>
+                {line.item.product.name} <span className="text-muted">{line.item.color} · {line.item.size}</span>
+                <span className="block font-mono text-xs text-muted">{line.item.sku}</span>
               </span>
               {extra?.(line)}
               <Input
@@ -91,7 +91,7 @@ export function ScanLines({
                   onChange(lines.map((l) => (l === line ? { ...l, quantity: Math.trunc(Number(e.target.value)) || 0 } : l)))
                 }
               />
-              <Button variant="ghost" className="px-2 text-stone-400" aria-label="Remover" onClick={() => onChange(lines.filter((l) => l !== line))}>
+              <Button variant="ghost" className="px-2 text-subtle" aria-label="Remover" onClick={() => onChange(lines.filter((l) => l !== line))}>
                 ✕
               </Button>
             </li>

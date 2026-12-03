@@ -36,7 +36,7 @@ function People() {
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-stone-900">Pessoas</h2>
+        <h2 className="text-lg font-semibold text-foreground">Pessoas</h2>
         <Button onClick={() => setEditing('new')}>Nova pessoa</Button>
       </div>
       {users.isPending ? (
@@ -44,12 +44,12 @@ function People() {
       ) : (
         <Table head={['Nome', 'E-mail', 'Papel', 'Lojas', '', '']}>
           {users.data?.results.map((u) => (
-            <tr key={u.id} className={u.is_active ? '' : 'text-stone-400'}>
+            <tr key={u.id} className={u.is_active ? '' : 'text-muted'}>
               <td className="font-medium">{u.name}</td>
               <td>{u.email}</td>
               <td>{u.role_label}</td>
               <td>{u.role === 'owner' ? 'todas' : codes(u.locations)}</td>
-              <td>{!u.is_active && <Badge tone="red">inativa</Badge>}</td>
+              <td>{!u.is_active && <Badge tone="danger">inativa</Badge>}</td>
               <td>
                 <Button variant="ghost" className="px-2 py-1 text-xs" onClick={() => setEditing(u)}>
                   Editar
@@ -101,7 +101,7 @@ function PersonDialog({ user, locations, onClose }: { user: User | null; locatio
         </Field>
         {role !== 'owner' && (
           <fieldset>
-            <legend className="text-sm font-medium text-stone-700">Trabalha em</legend>
+            <legend className="text-sm font-medium text-foreground">Trabalha em</legend>
             <div className="mt-2 flex flex-wrap gap-3">
               {locations.map((l) => (
                 <label key={l.id} className="inline-flex items-center gap-1.5 text-sm">
@@ -149,7 +149,7 @@ function Places() {
   const stores = locations.data?.results.filter((l) => l.kind === 'store') ?? [];
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold text-stone-900">Lojas, depósitos e caixas</h2>
+      <h2 className="text-lg font-semibold text-foreground">Lojas, depósitos e caixas</h2>
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <Table head={['Código', 'Nome', 'Tipo', 'CNPJ', 'Caixas']}>
           {locations.data?.results.map((l) => (
@@ -169,7 +169,7 @@ function Places() {
         </Table>
         <div className="space-y-4">
           <Card>
-            <h3 className="mb-3 font-medium text-stone-900">Novo local</h3>
+            <h3 className="mb-3 font-medium text-foreground">Novo local</h3>
             <form
               className="space-y-3"
               onSubmit={(e) => {
@@ -194,7 +194,7 @@ function Places() {
             </form>
           </Card>
           <Card>
-            <h3 className="mb-3 font-medium text-stone-900">Novo caixa</h3>
+            <h3 className="mb-3 font-medium text-foreground">Novo caixa</h3>
             <form
               className="space-y-3"
               onSubmit={(e) => {

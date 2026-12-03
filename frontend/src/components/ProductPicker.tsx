@@ -39,7 +39,7 @@ export function VariantGrid({
           <tr>
             <th />
             {sizes.map((s) => (
-              <th key={s} className="px-2 py-1 text-center font-medium text-stone-600">
+              <th key={s} className="px-2 py-1 text-center font-medium text-muted">
                 {s}
               </th>
             ))}
@@ -48,8 +48,8 @@ export function VariantGrid({
         <tbody>
           {colors.map((color) => (
             <tr key={color.id}>
-              <th className="py-1 pr-3 text-left font-medium whitespace-nowrap text-stone-700">
-                <span className="mr-1.5 inline-block size-3 rounded-full border border-stone-300 align-middle" style={{ background: color.hex || '#fff' }} />
+              <th className="py-1 pr-3 text-left font-medium whitespace-nowrap text-foreground">
+                <span className="mr-1.5 inline-block size-3 rounded-full border border-border-strong align-middle" style={{ background: color.hex || '#fff' }} />
                 {color.name}
               </th>
               {sizes.map((size) => {
@@ -73,9 +73,9 @@ export function VariantGrid({
                           })
                         }
                         className={cx(
-                          'h-11 w-14 rounded-lg border text-center tabular-nums enabled:hover:border-brand-500 enabled:hover:bg-brand-50',
+                          'h-11 w-14 rounded-lg border text-center tabular-nums enabled:hover:border-accent enabled:hover:bg-primary-soft',
                           !variant.is_active && 'opacity-40',
-                          stock === 0 ? 'border-stone-200 text-stone-400' : 'border-stone-300 text-stone-800',
+                          stock === 0 ? 'border-border text-muted' : 'border-border-strong text-foreground',
                         )}
                         title={variant.sku}
                       >
@@ -91,7 +91,7 @@ export function VariantGrid({
           ))}
         </tbody>
       </table>
-      {grid.data && <p className="mt-2 text-xs text-stone-500">Números: peças em estoque nesta loja.</p>}
+      {grid.data && <p className="mt-2 text-xs text-muted">Números: peças em estoque nesta loja.</p>}
     </div>
   );
 }
@@ -126,19 +126,19 @@ export function ProductPicker({
           {results.isPending ? (
             <Loading />
           ) : results.data?.results.length ? (
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-border">
               {results.data.results.map((p) => (
                 <li key={p.id}>
                   <button
                     type="button"
                     onClick={() => setChosen(p.id)}
-                    className="flex w-full items-center justify-between gap-3 px-2 py-2 text-left hover:bg-stone-50"
+                    className="flex w-full items-center justify-between gap-3 px-2 py-2 text-left hover:bg-surface-muted"
                   >
                     <span>
-                      <span className="font-medium text-stone-900">{p.name}</span>{' '}
-                      <span className="text-xs text-stone-500">{p.reference}</span>
+                      <span className="font-medium text-foreground">{p.name}</span>{' '}
+                      <span className="text-xs text-muted">{p.reference}</span>
                     </span>
-                    <span className="text-sm text-stone-600">{brl(p.current_price)}</span>
+                    <span className="text-sm text-muted">{brl(p.current_price)}</span>
                   </button>
                 </li>
               ))}
@@ -149,11 +149,11 @@ export function ProductPicker({
         </div>
       ) : product.data ? (
         <div className="space-y-3">
-          <button type="button" className="text-sm text-brand-700 hover:underline" onClick={() => setChosen(null)}>
+          <button type="button" className="text-sm text-accent hover:underline" onClick={() => setChosen(null)}>
             ← Voltar à busca
           </button>
-          <p className="font-medium text-stone-900">
-            {product.data.name} <span className="text-sm text-stone-500">· {brl(product.data.current_price)}</span>
+          <p className="font-medium text-foreground">
+            {product.data.name} <span className="text-sm text-muted">· {brl(product.data.current_price)}</span>
           </p>
           <VariantGrid product={product.data} locationId={locationId} onPick={onPick} />
         </div>

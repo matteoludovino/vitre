@@ -75,7 +75,7 @@ export function CloseTillDialog({
             close.mutate(formData(e.currentTarget));
           }}
         >
-          <p className="text-sm text-stone-600">Conte o dinheiro da gaveta e informe o total. O valor esperado aparece depois.</p>
+          <p className="text-sm text-muted">Conte o dinheiro da gaveta e informe o total. O valor esperado aparece depois.</p>
           <Field label="Dinheiro contado (R$)">{(id) => <Input id={id} name="counted_cash" inputMode="decimal" required data-autofocus />}</Field>
           <Field label="Observação">{(id) => <Input id={id} name="note" maxLength={200} />}</Field>
           {close.error && <Alert>{close.error.message}</Alert>}
@@ -100,34 +100,34 @@ export function ClosedTillDialog({ closed, onClose }: { closed: CashSession; onC
     <Dialog open onClose={onClose} title="Caixa fechado">
         <div className="space-y-4">
           <dl className="grid grid-cols-2 gap-y-1.5 text-sm">
-            <dt className="text-stone-500">Troco inicial</dt>
+            <dt className="text-muted">Troco inicial</dt>
             <dd className="text-right">{brl(summary.opening_float)}</dd>
             {Object.entries(summary.by_method).map(([method, total]) => (
               <div key={method} className="contents">
-                <dt className="text-stone-500">Vendas em {METHOD_LABEL[method as keyof typeof METHOD_LABEL].toLowerCase()}</dt>
+                <dt className="text-muted">Vendas em {METHOD_LABEL[method as keyof typeof METHOD_LABEL].toLowerCase()}</dt>
                 <dd className="text-right">{brl(total)}</dd>
               </div>
             ))}
             {summary.movements.withdrawal && (
               <>
-                <dt className="text-stone-500">Sangrias</dt>
+                <dt className="text-muted">Sangrias</dt>
                 <dd className="text-right">− {brl(summary.movements.withdrawal)}</dd>
               </>
             )}
             {summary.movements.supply && (
               <>
-                <dt className="text-stone-500">Suprimentos</dt>
+                <dt className="text-muted">Suprimentos</dt>
                 <dd className="text-right">+ {brl(summary.movements.supply)}</dd>
               </>
             )}
             {summary.movements.refund && (
               <>
-                <dt className="text-stone-500">Devoluções em dinheiro</dt>
+                <dt className="text-muted">Devoluções em dinheiro</dt>
                 <dd className="text-right">− {brl(summary.movements.refund)}</dd>
               </>
             )}
-            <dt className="border-t border-stone-200 pt-1.5 font-medium">Esperado na gaveta</dt>
-            <dd className="border-t border-stone-200 pt-1.5 text-right font-medium">{brl(summary.expected_cash)}</dd>
+            <dt className="border-t border-border pt-1.5 font-medium">Esperado na gaveta</dt>
+            <dd className="border-t border-border pt-1.5 text-right font-medium">{brl(summary.expected_cash)}</dd>
             <dt className="font-medium">Contado</dt>
             <dd className="text-right font-medium">{brl(summary.counted_cash)}</dd>
           </dl>
@@ -136,7 +136,7 @@ export function ClosedTillDialog({ closed, onClose }: { closed: CashSession; onC
               ? 'Caixa conferido, sem diferença.'
               : `${difference < 0 ? 'Falta' : 'Sobra'} de ${brl(fromCents(Math.abs(difference)))}: fica registrada para o gerente.`}
           </Alert>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-muted">
             {summary.sales} venda(s), {summary.cancelled_sales} cancelada(s). Fechado em {dateTime(closed.closed_at)}.
           </p>
           <div className="flex justify-end">
@@ -156,16 +156,16 @@ export function ReceiptDialog({ sale, onClose }: { sale: Sale; onClose: () => vo
     <Dialog open onClose={onClose} title={`Venda nº ${sale.number}`}>
       <div className="space-y-4">
         {change > 0 && (
-          <div className="rounded-xl bg-emerald-50 px-4 py-3 text-center">
-            <p className="text-sm text-emerald-800">Troco</p>
-            <p className="text-3xl font-semibold text-emerald-900">{brl(fromCents(change))}</p>
+          <div className="rounded-xl bg-success-soft px-4 py-3 text-center">
+            <p className="text-sm text-success">Troco</p>
+            <p className="text-3xl font-semibold text-success">{brl(fromCents(change))}</p>
           </div>
         )}
-        <ul className="divide-y divide-stone-100 text-sm">
+        <ul className="divide-y divide-border text-sm">
           {sale.items.map((item) => (
             <li key={item.id} className="flex justify-between gap-3 py-1.5">
               <span>
-                {item.quantity}× {item.product} <span className="text-stone-500">{item.color} {item.size}</span>
+                {item.quantity}× {item.product} <span className="text-muted">{item.color} {item.size}</span>
               </span>
               <span>{brl(item.net_amount)}</span>
             </li>
@@ -174,7 +174,7 @@ export function ReceiptDialog({ sale, onClose }: { sale: Sale; onClose: () => vo
         <dl className="grid grid-cols-2 gap-y-1 text-sm">
           {sale.discount_total !== '0.00' && (
             <>
-              <dt className="text-stone-500">Desconto</dt>
+              <dt className="text-muted">Desconto</dt>
               <dd className="text-right">− {brl(sale.discount_total)}</dd>
             </>
           )}
@@ -182,7 +182,7 @@ export function ReceiptDialog({ sale, onClose }: { sale: Sale; onClose: () => vo
           <dd className="text-right font-medium">{brl(sale.total)}</dd>
           {sale.payments.map((p, i) => (
             <div key={i} className="contents">
-              <dt className="text-stone-500">
+              <dt className="text-muted">
                 {p.method_label}
                 {p.installments && p.installments > 1 ? ` (${p.installments}×)` : ''}
               </dt>

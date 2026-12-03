@@ -24,13 +24,13 @@ import { brl, toCents } from '../lib/money';
 import { useSession } from '../lib/session';
 import type { Order, OrderStatus, Receipt, Suggestion, Supplier } from '../lib/types';
 
-const STATUS_TONE: Record<OrderStatus, 'neutral' | 'blue' | 'amber' | 'green' | 'red'> = {
+const STATUS_TONE: Record<OrderStatus, 'neutral' | 'info' | 'warning' | 'success' | 'danger'> = {
   draft: 'neutral',
-  sent: 'blue',
-  partially_received: 'amber',
-  received: 'green',
+  sent: 'info',
+  partially_received: 'warning',
+  received: 'success',
   closed: 'neutral',
-  cancelled: 'red',
+  cancelled: 'danger',
 };
 
 /** "12,50" → "12.5000": costs carry four decimals (the average cost does). */
@@ -99,7 +99,7 @@ function Orders({ locationId }: { locationId: number }) {
       ) : (
         <Table head={['Pedido', 'Fornecedor', 'Situação', 'Previsão', 'Peças', ...(can('costs.view') ? ['Custo'] : []), 'Criado']} num={[4, 5]}>
           {orders.data.results.map((o) => (
-            <tr key={o.id} className="cursor-pointer hover:bg-stone-50" onClick={() => setOpen(o.id)}>
+            <tr key={o.id} className="cursor-pointer hover:bg-surface-muted" onClick={() => setOpen(o.id)}>
               <td className="font-medium">{o.number}</td>
               <td>{o.supplier_name}</td>
               <td>
@@ -141,7 +141,7 @@ function OrderDialog({ orderId, onClose }: { orderId: number; onClose: () => voi
         <Finish order={o} kind={mode} onDone={() => setMode('view')} />
       ) : (
         <div className="space-y-4">
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-muted">
             <Badge tone={STATUS_TONE[o.status]}>{o.status_label}</Badge> · para {o.location_code} · criado por {o.created_by} em{' '}
             {dateTime(o.created_at)}
             {o.expected_on && ` · previsão ${day(o.expected_on)}`}
@@ -152,7 +152,7 @@ function OrderDialog({ orderId, onClose }: { orderId: number; onClose: () => voi
               <tr key={l.id}>
                 <td className="font-mono text-xs">{l.sku}</td>
                 <td>
-                  {l.product} <span className="text-stone-500">{l.color} · {l.size}</span>
+                  {l.product} <span className="text-muted">{l.color} · {l.size}</span>
                 </td>
                 <td className="text-right">{l.quantity_ordered}</td>
                 <td className="text-right">{l.quantity_received}</td>
@@ -163,20 +163,20 @@ function OrderDialog({ orderId, onClose }: { orderId: number; onClose: () => voi
           </Table>
           {receipts.data && receipts.data.results.length > 0 && (
             <div>
-              <h3 className="mb-1 text-sm font-medium text-stone-800">Recebimentos</h3>
-              <ul className="text-sm text-stone-600">
+              <h3 className="mb-1 text-sm font-medium text-foreground">Recebimentos</h3>
+              <ul className="text-sm text-muted">
                 {receipts.data.results.map((r) => (
                   <li key={r.id}>
                     {dateTime(r.received_at)} · NF {r.invoice_number || '—'} · {r.lines.reduce((n, l) => n + l.quantity, 0)} peças ·{' '}
                     {r.received_by}
-                    {r.cancelled_at && <Badge tone="red">estornado</Badge>}
+                    {r.cancelled_at && <Badge tone="danger">estornado</Badge>}
                   </li>
                 ))}
               </ul>
             </div>
           )}
           <ErrorAlert error={send.error} />
-          <div className="flex flex-wrap justify-end gap-2 border-t border-stone-200 pt-4">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
             {o.status === 'draft' && can('purchasing.manage') && (
               <>
                 <Button variant="danger" onClick={() => setMode('cancel')}>
@@ -223,13 +223,13 @@ function Receive({ order, onDone }: { order: Order; onDone: () => void }) {
         receive.mutate();
       }}
     >
-      <p className="text-sm text-stone-600">Confira as caixas: ajuste o que veio de cada item. O que faltar continua pendente no pedido.</p>
-      <ul className="divide-y divide-stone-100">
+      <p className="text-sm text-muted">Confira as caixas: ajuste o que veio de cada item. O que faltar continua pendente no pedido.</p>
+      <ul className="divide-y divide-border">
         {pending.map((l) => (
           <li key={l.id} className="flex items-center justify-between gap-3 py-2 text-sm">
             <span>
-              {l.product} <span className="text-stone-500">{l.color} · {l.size}</span>
-              <span className="block text-xs text-stone-500">faltam {l.pending}</span>
+              {l.product} <span className="text-muted">{l.color} · {l.size}</span>
+              <span className="block text-xs text-muted">faltam {l.pending}</span>
             </span>
             <Input
               type="number"
@@ -394,7 +394,7 @@ function Suggestions({ onCreated }: { onCreated: () => void }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-muted">
           {rows.length} SKU(s) abaixo do mínimo, contando o que já está em pedido.
         </p>
         <Button onClick={() => draft.mutate(withSupplier)} busy={draft.isPending} disabled={!withSupplier.length}>
@@ -418,7 +418,7 @@ function Suggestions({ onCreated }: { onCreated: () => void }) {
           </tr>
         ))}
       </Table>
-      <p className="text-xs text-stone-500">SKUs sem compra anterior ficam de fora dos rascunhos: escolha o fornecedor num pedido novo.</p>
+      <p className="text-xs text-muted">SKUs sem compra anterior ficam de fora dos rascunhos: escolha o fornecedor num pedido novo.</p>
     </div>
   );
 }
@@ -444,7 +444,7 @@ function Suppliers() {
         </Table>
       )}
       <Card>
-        <h2 className="mb-3 font-medium text-stone-900">Novo fornecedor</h2>
+        <h2 className="mb-3 font-medium text-foreground">Novo fornecedor</h2>
         <form
           className="space-y-3"
           onSubmit={(e) => {

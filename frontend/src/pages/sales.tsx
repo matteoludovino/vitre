@@ -78,14 +78,14 @@ function SalesList({ storeId }: { storeId: number }) {
       ) : (
         <Table head={['Nº', 'Quando', 'Caixa', 'Vendedor(a)', 'Peças', 'Total', '']} num={[4, 5]}>
           {sales.data.results.map((s) => (
-            <tr key={s.id} className="cursor-pointer hover:bg-stone-50" onClick={() => setOpen(s.id)}>
+            <tr key={s.id} className="cursor-pointer hover:bg-surface-muted" onClick={() => setOpen(s.id)}>
               <td className="font-medium">{s.number}</td>
               <td>{dateTime(s.created_at)}</td>
               <td>{s.cashier}</td>
               <td>{s.salesperson ?? '—'}</td>
               <td className="text-right">{s.items.reduce((n, i) => n + i.quantity, 0)}</td>
               <td className="text-right">{brl(s.total)}</td>
-              <td>{s.status === 'cancelled' ? <Badge tone="red">Cancelada</Badge> : s.items.some((i) => i.quantity_returned) ? <Badge tone="amber">Com devolução</Badge> : null}</td>
+              <td>{s.status === 'cancelled' ? <Badge tone="danger">Cancelada</Badge> : s.items.some((i) => i.quantity_returned) ? <Badge tone="warning">Com devolução</Badge> : null}</td>
             </tr>
           ))}
         </Table>
@@ -119,7 +119,7 @@ function SaleView({ sale, onCancel, onReturn }: { sale: Sale; onCancel: () => vo
   const returnable = sale.status === 'completed' && sale.items.some((i) => i.quantity > i.quantity_returned);
   return (
     <div className="space-y-4">
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         {dateTime(sale.created_at)} · caixa {sale.cashier}
         {sale.salesperson && ` · vendedor(a) ${sale.salesperson}`}
         {sale.customer && ` · cliente ${sale.customer}`}
@@ -133,7 +133,7 @@ function SaleView({ sale, onCancel, onReturn }: { sale: Sale; onCancel: () => vo
         {sale.items.map((i) => (
           <tr key={i.id}>
             <td>
-              {i.product} <span className="text-xs text-stone-500">{i.color} · {i.size}</span>
+              {i.product} <span className="text-xs text-muted">{i.color} · {i.size}</span>
             </td>
             <td className="text-right">{i.quantity}</td>
             <td className="text-right">{i.quantity_returned || '—'}</td>
@@ -144,7 +144,7 @@ function SaleView({ sale, onCancel, onReturn }: { sale: Sale; onCancel: () => vo
         ))}
       </Table>
       <div className="flex flex-wrap justify-between gap-3 text-sm">
-        <div className="space-y-0.5 text-stone-600">
+        <div className="space-y-0.5 text-muted">
           {sale.payments.map((p, i) => (
             <p key={i}>
               {p.method_label}
@@ -153,12 +153,12 @@ function SaleView({ sale, onCancel, onReturn }: { sale: Sale; onCancel: () => vo
           ))}
         </div>
         <div className="text-right">
-          {sale.discount_total !== '0.00' && <p className="text-stone-600">Desconto {brl(sale.discount_total)}</p>}
+          {sale.discount_total !== '0.00' && <p className="text-muted">Desconto {brl(sale.discount_total)}</p>}
           <p className="text-lg font-semibold">Total {brl(sale.total)}</p>
         </div>
       </div>
       {sale.status === 'completed' && (
-        <div className="flex justify-end gap-2 border-t border-stone-200 pt-4">
+        <div className="flex justify-end gap-2 border-t border-border pt-4">
           <Button variant="danger" onClick={onCancel}>
             Cancelar venda
           </Button>
@@ -229,17 +229,17 @@ function ReturnItems({ sale, storeId, onBack }: { sale: Sale; storeId: number; o
         give.mutate();
       }}
     >
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         Quantas peças de cada item voltam? Cada uma é reembolsada pelo que foi pago nela, desconto incluído.
       </p>
-      <ul className="divide-y divide-stone-100">
+      <ul className="divide-y divide-border">
         {sale.items.map((i) => {
           const left = i.quantity - i.quantity_returned;
           return (
             <li key={i.id} className="flex items-center justify-between gap-3 py-2 text-sm">
               <span>
-                {i.product} <span className="text-stone-500">{i.color} · {i.size}</span>
-                <span className="block text-xs text-stone-500">
+                {i.product} <span className="text-muted">{i.color} · {i.size}</span>
+                <span className="block text-xs text-muted">
                   {left} de {i.quantity} ainda podem voltar · pago {brl(i.net_amount)}
                 </span>
               </span>
@@ -291,9 +291,9 @@ function ReturnDone({ result }: { result: SaleReturn }) {
         {result.refund_method === 'cash' ? ' em dinheiro, saindo da gaveta.' : ' em vale-troca.'}
       </Alert>
       {result.store_credit && (
-        <div className="rounded-xl border border-dashed border-stone-300 p-4 text-center">
-          <p className="text-sm text-stone-500">Código do vale-troca</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tracking-widest text-stone-900">{result.store_credit}</p>
+        <div className="rounded-xl border border-dashed border-border-strong p-4 text-center">
+          <p className="text-sm text-muted">Código do vale-troca</p>
+          <p className="mt-1 font-mono text-2xl font-semibold tracking-widest text-foreground">{result.store_credit}</p>
         </div>
       )}
       {result.store_credit && (
@@ -345,7 +345,7 @@ function NoReceiptReturn({ storeId, onClose }: { storeId: number; onClose: () =>
         <ReturnDone result={give.data} />
       ) : (
         <div className="space-y-4">
-          <p className="text-sm text-stone-600">Sem o cupom, a peça volta pelo preço de hoje, em vale-troca, com aprovação do gerente.</p>
+          <p className="text-sm text-muted">Sem o cupom, a peça volta pelo preço de hoje, em vale-troca, com aprovação do gerente.</p>
           <form
             className="flex gap-2"
             onSubmit={(e) => {
@@ -360,11 +360,11 @@ function NoReceiptReturn({ storeId, onClose }: { storeId: number; onClose: () =>
           </form>
           {lookupError && <Alert>{lookupError}</Alert>}
           {lines.length > 0 && (
-            <ul className="divide-y divide-stone-100 text-sm">
+            <ul className="divide-y divide-border text-sm">
               {lines.map((l) => (
                 <li key={l.item.id} className="flex justify-between py-1.5">
                   <span>
-                    {l.quantity}× {l.item.product.name} <span className="text-stone-500">{l.item.color} · {l.item.size}</span>
+                    {l.quantity}× {l.item.product.name} <span className="text-muted">{l.item.color} · {l.item.size}</span>
                   </span>
                   <span>{brl(l.item.current_price)}</span>
                 </li>
@@ -412,7 +412,7 @@ function ReturnsList({ storeId }: { storeId: number }) {
       {returns.data.results.map((r) => (
         <tr key={r.id}>
           <td>{dateTime(r.created_at)}</td>
-          <td>{r.sale_number ? `nº ${r.sale_number}` : <Badge tone="amber">sem cupom</Badge>}</td>
+          <td>{r.sale_number ? `nº ${r.sale_number}` : <Badge tone="warning">sem cupom</Badge>}</td>
           <td className="text-right">{r.lines.reduce((n, l) => n + l.quantity, 0)}</td>
           <td>{r.refund_method === 'cash' ? 'Dinheiro' : <span className="font-mono text-xs">{r.store_credit}</span>}</td>
           <td className="text-right">{brl(r.total)}</td>

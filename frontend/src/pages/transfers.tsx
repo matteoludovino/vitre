@@ -7,11 +7,11 @@ import { dateTime } from '../lib/format';
 import { useSession } from '../lib/session';
 import type { LocationRef, Transfer, TransferStatus } from '../lib/types';
 
-const TONE: Record<TransferStatus, 'neutral' | 'blue' | 'green' | 'red'> = {
+const TONE: Record<TransferStatus, 'neutral' | 'info' | 'success' | 'danger'> = {
   draft: 'neutral',
-  in_transit: 'blue',
-  received: 'green',
-  cancelled: 'red',
+  in_transit: 'info',
+  received: 'success',
+  cancelled: 'danger',
 };
 
 export function TransfersPage() {
@@ -40,7 +40,7 @@ export function TransfersPage() {
       ) : (
         <Table head={['Número', 'De', 'Para', 'Situação', 'Peças', 'Criada', '']} num={[4]}>
           {transfers.data.results.map((t) => (
-            <tr key={t.id} className="cursor-pointer hover:bg-stone-50" onClick={() => setOpen(t.id)}>
+            <tr key={t.id} className="cursor-pointer hover:bg-surface-muted" onClick={() => setOpen(t.id)}>
               <td className="font-medium">{t.number}</td>
               <td>{t.origin_code}</td>
               <td>{t.destination_code}</td>
@@ -50,7 +50,7 @@ export function TransfersPage() {
               <td className="text-right">{t.lines.reduce((n, l) => n + l.quantity_sent, 0)}</td>
               <td>{dateTime(t.created_at)}</td>
               <td>
-                {t.status === 'in_transit' && here(t) === 'in' && <Badge tone="amber">chegando aqui</Badge>}
+                {t.status === 'in_transit' && here(t) === 'in' && <Badge tone="warning">chegando aqui</Badge>}
                 {t.status === 'draft' && here(t) === 'out' && <Badge>a enviar</Badge>}
               </td>
             </tr>
@@ -140,7 +140,7 @@ function TransferDialog({ transferId, onClose }: { transferId: number; onClose: 
         <Receive transfer={t} onDone={() => setReceiving(false)} />
       ) : (
         <div className="space-y-4">
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-muted">
             <Badge tone={TONE[t.status]}>{t.status_label}</Badge> · criada por {t.created_by} em {dateTime(t.created_at)}
             {t.dispatched_at && ` · enviada por ${t.dispatched_by} em ${dateTime(t.dispatched_at)}`}
             {t.received_at && ` · recebida por ${t.received_by} em ${dateTime(t.received_at)}`}
@@ -151,10 +151,10 @@ function TransferDialog({ transferId, onClose }: { transferId: number; onClose: 
               <tr key={l.id}>
                 <td className="font-mono text-xs">{l.sku}</td>
                 <td>
-                  {l.product} <span className="text-stone-500">{l.color} · {l.size}</span>
+                  {l.product} <span className="text-muted">{l.color} · {l.size}</span>
                 </td>
                 <td className="text-right">{l.quantity_sent}</td>
-                <td className={`text-right ${l.quantity_received !== null && l.quantity_received < l.quantity_sent ? 'font-medium text-red-700' : ''}`}>
+                <td className={`text-right ${l.quantity_received !== null && l.quantity_received < l.quantity_sent ? 'font-medium text-danger' : ''}`}>
                   {l.quantity_received ?? '—'}
                 </td>
               </tr>
@@ -166,7 +166,7 @@ function TransferDialog({ transferId, onClose }: { transferId: number; onClose: 
             </Field>
           )}
           <ErrorAlert error={dispatch.error ?? cancel.error} />
-          <div className="flex flex-wrap justify-end gap-2 border-t border-stone-200 pt-4">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
             {(t.status === 'draft' || t.status === 'in_transit') && worksAt(t.origin) && (
               <Button
                 variant="danger"
@@ -211,13 +211,13 @@ function Receive({ transfer, onDone }: { transfer: Transfer; onDone: () => void 
         receive.mutate();
       }}
     >
-      <p className="text-sm text-stone-600">Conte o que chegou. Se faltar algo, a diferença vira perda registrada, com o motivo.</p>
-      <ul className="divide-y divide-stone-100">
+      <p className="text-sm text-muted">Conte o que chegou. Se faltar algo, a diferença vira perda registrada, com o motivo.</p>
+      <ul className="divide-y divide-border">
         {transfer.lines.map((l) => (
           <li key={l.id} className="flex items-center justify-between gap-3 py-2 text-sm">
             <span>
-              {l.product} <span className="text-stone-500">{l.color} · {l.size}</span>
-              <span className="block text-xs text-stone-500">enviadas {l.quantity_sent}</span>
+              {l.product} <span className="text-muted">{l.color} · {l.size}</span>
+              <span className="block text-xs text-muted">enviadas {l.quantity_sent}</span>
             </span>
             <Input
               type="number"

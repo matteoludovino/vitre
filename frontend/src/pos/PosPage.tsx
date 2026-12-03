@@ -262,14 +262,14 @@ function Till({ session, onClosed }: { session: CashSession; onClosed: (closed: 
           {credit && <Alert tone="info">Vale-troca {credit} será usado no pagamento.</Alert>}
           <Card className="p-0">
             {lines.length === 0 ? (
-              <p className="py-16 text-center text-sm text-stone-500">Leia uma peça para começar.</p>
+              <p className="py-16 text-center text-sm text-muted">Leia uma peça para começar.</p>
             ) : (
-              <ul className="divide-y divide-stone-100">
+              <ul className="divide-y divide-border">
                 {lines.map((line) => (
                   <li key={line.variant} className="flex items-center gap-3 px-4 py-2.5">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium text-stone-900">{line.name}</p>
-                      <p className="text-xs text-stone-500">
+                      <p className="truncate font-medium text-foreground">{line.name}</p>
+                      <p className="text-xs text-muted">
                         {line.color} · {line.size} · {line.sku} · {brl(line.unitPrice)}
                       </p>
                     </div>
@@ -283,7 +283,7 @@ function Till({ session, onClosed }: { session: CashSession; onClosed: (closed: 
                       </Button>
                     </div>
                     <span className="w-24 text-right font-medium tabular-nums">{brlCents(lineCents(line))}</span>
-                    <Button variant="ghost" className="px-2 text-stone-400" aria-label="Tirar da venda" onClick={() => setLines((ls) => setQuantity(ls, line.variant, 0))}>
+                    <Button variant="ghost" className="px-2 text-subtle" aria-label="Tirar da venda" onClick={() => setLines((ls) => setQuantity(ls, line.variant, 0))}>
                       ✕
                     </Button>
                   </li>
@@ -311,18 +311,18 @@ function Till({ session, onClosed }: { session: CashSession; onClosed: (closed: 
           {discountInvalid && <Alert tone="warning">Desconto inválido.</Alert>}
           <dl className="space-y-1 text-sm">
             <div className="flex justify-between">
-              <dt className="text-stone-500">{pieces(lines)} peça(s)</dt>
+              <dt className="text-muted">{pieces(lines)} peça(s)</dt>
               <dd>{brlCents(subtotal)}</dd>
             </div>
             {off > 0 && !discountInvalid && (
               <div className="flex justify-between">
-                <dt className="text-stone-500">Desconto</dt>
+                <dt className="text-muted">Desconto</dt>
                 <dd>− {brlCents(off)}</dd>
               </div>
             )}
-            <div className="flex items-baseline justify-between border-t border-stone-200 pt-2">
+            <div className="flex items-baseline justify-between border-t border-border pt-2">
               <dt className="font-medium">Total</dt>
-              <dd className="text-2xl font-semibold text-stone-900">{brlCents(total)}</dd>
+              <dd className="text-2xl font-semibold text-foreground">{brlCents(total)}</dd>
             </div>
           </dl>
           <Button className="w-full py-3 text-base" disabled={!lines.length || discountInvalid} onClick={() => setOverlay('pay')}>

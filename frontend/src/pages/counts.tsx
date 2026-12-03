@@ -19,11 +19,11 @@ interface ReviewRow {
   areas: Record<string, number>;
 }
 
-const TONE: Record<CountStatus, 'blue' | 'amber' | 'green' | 'red'> = {
-  counting: 'blue',
-  review: 'amber',
-  applied: 'green',
-  cancelled: 'red',
+const TONE: Record<CountStatus, 'info' | 'warning' | 'success' | 'danger'> = {
+  counting: 'info',
+  review: 'warning',
+  applied: 'success',
+  cancelled: 'danger',
 };
 
 export function CountsPage() {
@@ -92,8 +92,8 @@ function OpenCount({ locationId, onClose, onOpened }: { locationId: number; onCl
     <Dialog open onClose={onClose} title="Abrir contagem">
       <div className="space-y-4">
         <fieldset>
-          <legend className="text-sm font-medium text-stone-700">O que contar</legend>
-          <p className="text-xs text-stone-500">Sem categoria marcada: a loja inteira.</p>
+          <legend className="text-sm font-medium text-foreground">O que contar</legend>
+          <p className="text-xs text-muted">Sem categoria marcada: a loja inteira.</p>
           <div className="mt-2 flex flex-wrap gap-3">
             {categories.data?.results.map((c) => (
               <label key={c.id} className="inline-flex items-center gap-1.5 text-sm">
@@ -138,7 +138,7 @@ function CountScreen({ countId, onBack }: { countId: number; onBack: () => void 
         title={`Contagem · ${c.location_code}`}
         description={
           <>
-            <button type="button" className="text-brand-700 hover:underline" onClick={onBack}>
+            <button type="button" className="text-accent hover:underline" onClick={onBack}>
               Inventário
             </button>{' '}
             · {c.scope_label} · <Badge tone={TONE[c.status]}>{c.status_label}</Badge> · {c.counted_skus} de {c.scope_size} SKUs contados
@@ -192,7 +192,7 @@ function Counting({ count }: { count: Count }) {
           </Button>
         </form>
         {can('stock.count_apply') && (
-          <div className="mt-4 border-t border-stone-200 pt-4">
+          <div className="mt-4 border-t border-border pt-4">
             <ErrorAlert error={finish.error} />
             <Button variant="secondary" className="w-full" busy={finish.isPending} onClick={() => finish.mutate()}>
               Encerrar contagem e revisar
@@ -201,7 +201,7 @@ function Counting({ count }: { count: Count }) {
         )}
       </Card>
       <div>
-        <h2 className="mb-2 text-sm font-medium text-stone-700">Lançamentos</h2>
+        <h2 className="mb-2 text-sm font-medium text-foreground">Lançamentos</h2>
         {!entries.data?.length ? (
           <Empty>Nenhum lançamento ainda.</Empty>
         ) : (
@@ -251,8 +251,8 @@ function Review({ count, onApplied }: { count: Count; onApplied: () => void }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2 text-sm">
-        <Badge tone={differences.length ? 'amber' : 'green'}>{differences.length} SKU(s) com diferença</Badge>
-        {flagged.length > 0 && <Badge tone="red">{flagged.length} pedem recontagem</Badge>}
+        <Badge tone={differences.length ? 'warning' : 'success'}>{differences.length} SKU(s) com diferença</Badge>
+        {flagged.length > 0 && <Badge tone="danger">{flagged.length} pedem recontagem</Badge>}
         {missing > 0 && <Badge>{missing} com saldo e não contados</Badge>}
       </div>
       <Table head={['SKU', 'Produto', 'Esperado', 'Contado', 'Diferença', 'Agora', '']} num={[2, 3, 4, 5]}>
@@ -264,18 +264,18 @@ function Review({ count, onApplied }: { count: Count; onApplied: () => void }) {
               <td>{r.product}</td>
               <td className="text-right">{r.expected}</td>
               <td className="text-right">{r.counted ?? '—'}</td>
-              <td className={`text-right font-medium ${(r.difference ?? 0) < 0 ? 'text-red-700' : 'text-emerald-700'}`}>
+              <td className={`text-right font-medium ${(r.difference ?? 0) < 0 ? 'text-danger' : 'text-success'}`}>
                 {r.difference === null ? '—' : signed(r.difference)}
               </td>
               <td className="text-right">{r.current}</td>
               <td>
-                {r.needs_recount && <Badge tone="red">recontar</Badge>}
-                {r.moved_during_count && <Badge tone="blue">vendeu durante</Badge>}
+                {r.needs_recount && <Badge tone="danger">recontar</Badge>}
+                {r.moved_during_count && <Badge tone="info">vendeu durante</Badge>}
               </td>
             </tr>
           ))}
       </Table>
-      <p className="text-xs text-stone-500">
+      <p className="text-xs text-muted">
         “Esperado” é o saldo no momento em que o SKU foi contado; “agora” inclui o que vendeu depois. O ajuste soma a diferença ao
         saldo de agora.
       </p>

@@ -92,10 +92,10 @@ function ProductList() {
       ) : (
         <Table head={['Referência', 'Produto', 'Categoria', 'Marca', 'Coleção', 'SKUs', 'Preço']} num={[5, 6]}>
           {products.data.results.map((p) => (
-            <tr key={p.id} className={p.is_active ? '' : 'text-stone-400'}>
+            <tr key={p.id} className={p.is_active ? '' : 'text-muted'}>
               <td className="font-mono text-xs">{p.reference}</td>
               <td>
-                <Link to={`/produtos/${p.id}`} className="font-medium text-brand-700 hover:underline">
+                <Link to={`/produtos/${p.id}`} className="font-medium text-accent hover:underline">
                   {p.name}
                 </Link>
                 {!p.is_active && <Badge>inativo</Badge>}
@@ -205,7 +205,7 @@ function NewProduct({ onClose }: { onClose: () => void }) {
           </Field>
         </div>
         <fieldset>
-          <legend className="text-sm font-medium text-stone-700">Cores</legend>
+          <legend className="text-sm font-medium text-foreground">Cores</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {lists.colors.data?.map((c) => {
               const on = colors.includes(c.id);
@@ -215,9 +215,9 @@ function NewProduct({ onClose }: { onClose: () => void }) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setColors((cs) => (on ? cs.filter((x) => x !== c.id) : [...cs, c.id]))}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${on ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-stone-300 text-stone-700'}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${on ? 'border-accent bg-primary-soft text-primary-soft-foreground' : 'border-border-strong text-foreground'}`}
                 >
-                  <span className="size-3 rounded-full border border-stone-300" style={{ background: c.hex || '#fff' }} />
+                  <span className="size-3 rounded-full border border-border-strong" style={{ background: c.hex || '#fff' }} />
                   {c.name}
                 </button>
               );
@@ -225,7 +225,7 @@ function NewProduct({ onClose }: { onClose: () => void }) {
           </div>
         </fieldset>
         {gridId && colors.length > 0 && (
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-muted">
             Serão criados {(grid(gridId)?.sizes.length ?? 0) * colors.length} SKUs, cada um com código de barras interno.
           </p>
         )}
@@ -257,7 +257,7 @@ export function ProductDetailPage() {
         title={p.name}
         description={
           <>
-            <Link to="/produtos" className="text-brand-700 hover:underline">
+            <Link to="/produtos" className="text-accent hover:underline">
               Produtos
             </Link>{' '}
             · {p.reference} · {brl(p.current_price)}
@@ -267,7 +267,7 @@ export function ProductDetailPage() {
       />
       <div className="grid gap-6 xl:grid-cols-2">
         <Card>
-          <h2 className="mb-3 font-medium text-stone-900">Estoque em {location?.name ?? 'todas as lojas'}</h2>
+          <h2 className="mb-3 font-medium text-foreground">Estoque em {location?.name ?? 'todas as lojas'}</h2>
           <VariantGrid product={p} locationId={location?.id} />
         </Card>
         {can('stock.view') && <Prices product={p} />}
@@ -283,7 +283,7 @@ export function ProductDetailPage() {
                 {v.barcodes.map((b) => (
                   <span key={b.code} className="font-mono text-xs" title={b.kind === 'internal' ? 'Interno' : 'Do fornecedor'}>
                     {b.code}
-                    {b.kind === 'supplier' && <Badge tone="blue">fornecedor</Badge>}
+                    {b.kind === 'supplier' && <Badge tone="info">fornecedor</Badge>}
                   </span>
                 ))}
               </td>
@@ -315,7 +315,7 @@ function Prices({ product }: { product: Product }) {
   const now = Date.now();
   return (
     <Card>
-      <h2 className="mb-3 font-medium text-stone-900">Preços</h2>
+      <h2 className="mb-3 font-medium text-foreground">Preços</h2>
       {can('prices.change') && (
         <form
           className="mb-4 flex flex-wrap items-end gap-2"
@@ -335,21 +335,21 @@ function Prices({ product }: { product: Product }) {
         </form>
       )}
       <ErrorAlert error={schedule.error ?? withdraw.error} />
-      <ul className="divide-y divide-stone-100 text-sm">
+      <ul className="divide-y divide-border text-sm">
         {prices.data?.map((price) => {
           const future = new Date(price.valid_from).getTime() > now;
           return (
             <li key={price.id} className="flex items-center justify-between gap-3 py-1.5">
               <span>
                 <span className="font-medium">{brl(price.amount)}</span>
-                {price.sku && <span className="text-stone-500"> · só {price.sku}</span>}
-                <span className="block text-xs text-stone-500">
+                {price.sku && <span className="text-muted"> · só {price.sku}</span>}
+                <span className="block text-xs text-muted">
                   desde {dateTime(price.valid_from)} · {price.created_by}
                 </span>
               </span>
               {future && (
                 <span className="flex items-center gap-2">
-                  <Badge tone="blue">agendado</Badge>
+                  <Badge tone="info">agendado</Badge>
                   {can('prices.change') && (
                     <Button variant="ghost" className="px-2 text-xs" onClick={() => withdraw.mutate(price.id)}>
                       Retirar
@@ -376,7 +376,7 @@ function AddColors({ product, onClose }: { product: Product; onClose: () => void
   return (
     <Dialog open onClose={onClose} title="Adicionar cor">
       <div className="space-y-4">
-        <p className="text-sm text-stone-600">A grade completa da cor é criada: um SKU por tamanho.</p>
+        <p className="text-sm text-muted">A grade completa da cor é criada: um SKU por tamanho.</p>
         <div className="flex flex-wrap gap-2">
           {colors.data
             ?.filter((c) => !have.has(c.id))
@@ -450,8 +450,8 @@ function SimpleList({
   });
   return (
     <Card>
-      <h2 className="mb-2 font-medium text-stone-900">{title}</h2>
-      <ul className="mb-3 space-y-0.5 text-sm text-stone-700">{items?.map((i) => <li key={i}>{i}</li>) ?? <Loading />}</ul>
+      <h2 className="mb-2 font-medium text-foreground">{title}</h2>
+      <ul className="mb-3 space-y-0.5 text-sm text-foreground">{items?.map((i) => <li key={i}>{i}</li>) ?? <Loading />}</ul>
       <form
         className="space-y-2"
         onSubmit={(e) => {
