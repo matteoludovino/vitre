@@ -626,7 +626,9 @@ class Seed:
                 today_sales = self.sell_day(day, plan)
                 self.returns(day, yesterday)  # yesterday's customers come back in the evening
                 yesterday = today_sales
-                if offset % 7 in (2, 6):  # the van goes round twice a week
+                # The van goes round twice a week, but not in the last two days: the demo opens with a
+                # few SKUs below their target, for the restock suggestions and the "low" marks.
+                if offset % 7 in (2, 6) and offset < self.days - 2:
                     self.clock.forward_to(day, 22)
                     for store in self.stores:
                         self.restock(store)
