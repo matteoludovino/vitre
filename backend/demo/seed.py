@@ -37,7 +37,7 @@ from purchasing.models import PurchaseOrder, Supplier
 from stock.models import StockLevel
 from transfers import services as transfers
 
-PASSWORD = "arara-demo-2026"
+PASSWORD = "vitre-demo-2026"
 TZ = ZoneInfo(settings.TIME_ZONE)
 D = Decimal
 
@@ -282,19 +282,19 @@ class Seed:
             user.locations.set(places)
             return user
 
-        self.owner = person("marta@arara.test", "Marta Souza", Role.OWNER, [])
+        self.owner = person("marta@vitre.test", "Marta Souza", Role.OWNER, [])
         self.managers = {
-            self.centro.pk: person("rafael@arara.test", "Rafael Lima", Role.MANAGER, [self.centro, self.dep]),
-            self.shop.pk: person("lia@arara.test", "Lia Campos", Role.MANAGER, [self.shop]),
+            self.centro.pk: person("rafael@vitre.test", "Rafael Lima", Role.MANAGER, [self.centro, self.dep]),
+            self.shop.pk: person("lia@vitre.test", "Lia Campos", Role.MANAGER, [self.shop]),
         }
         self.cashiers = {
             self.centro.pk: [
-                person("bia@arara.test", "Bia Santos", Role.CASHIER, [self.centro]),
-                person("davi@arara.test", "Davi Rocha", Role.CASHIER, [self.centro]),
+                person("bia@vitre.test", "Bia Santos", Role.CASHIER, [self.centro]),
+                person("davi@vitre.test", "Davi Rocha", Role.CASHIER, [self.centro]),
             ],
-            self.shop.pk: [person("caio@arara.test", "Caio Nunes", Role.CASHIER, [self.shop])],
+            self.shop.pk: [person("caio@vitre.test", "Caio Nunes", Role.CASHIER, [self.shop])],
         }
-        self.stockist = person("joao@arara.test", "João Pereira", Role.STOCKIST, [self.dep, self.centro, self.shop])
+        self.stockist = person("joao@vitre.test", "João Pereira", Role.STOCKIST, [self.dep, self.centro, self.shop])
 
     def catalog(self) -> None:
         grids = {}

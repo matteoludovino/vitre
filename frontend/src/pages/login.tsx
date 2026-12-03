@@ -6,12 +6,12 @@ import type { Me } from '../lib/types';
 
 /** The demo deployment (VITE_DEMO_MODE=true) offers its shared accounts; they mirror demo/seed.py. */
 const DEMO = import.meta.env.VITE_DEMO_MODE === 'true';
-const DEMO_PASSWORD = 'arara-demo-2026';
+const DEMO_PASSWORD = 'vitre-demo-2026';
 const DEMO_ACCOUNTS = [
-  { email: 'marta@arara.test', name: 'Marta', role: 'Proprietária', sees: 'as duas lojas e o depósito, custos e margem' },
-  { email: 'rafael@arara.test', name: 'Rafael', role: 'Gerente', sees: 'Loja Centro e depósito; aprova descontos e ajustes' },
-  { email: 'bia@arara.test', name: 'Bia', role: 'Caixa', sees: 'a frente de caixa da Loja Centro, sem custos' },
-  { email: 'joao@arara.test', name: 'João', role: 'Estoquista', sees: 'recebimento, transferências e inventário' },
+  { email: 'marta@vitre.test', name: 'Marta', role: 'Proprietária', sees: 'as duas lojas e o depósito, custos e margem' },
+  { email: 'rafael@vitre.test', name: 'Rafael', role: 'Gerente', sees: 'Loja Centro e depósito; aprova descontos e ajustes' },
+  { email: 'bia@vitre.test', name: 'Bia', role: 'Caixa', sees: 'a frente de caixa da Loja Centro, sem custos' },
+  { email: 'joao@vitre.test', name: 'João', role: 'Estoquista', sees: 'recebimento, transferências e inventário' },
 ];
 
 function DemoAccounts({ busy, onPick }: { busy: boolean; onPick: (email: string) => void }) {
@@ -19,7 +19,7 @@ function DemoAccounts({ busy, onPick }: { busy: boolean; onPick: (email: string)
     <div className="mt-6 border-t border-stone-200 pt-5">
       <p className="text-sm font-medium text-stone-800">Demonstração: entre com um clique</p>
       <p className="mt-0.5 text-xs text-stone-500">
-        Loja fictícia, que volta ao estado inicial toda madrugada. Para aprovar um desconto, use o gerente: rafael@arara.test,
+        Loja fictícia, que volta ao estado inicial toda madrugada. Para aprovar um desconto, use o gerente: rafael@vitre.test,
         senha {DEMO_PASSWORD}.
       </p>
       <div className="mt-3 grid gap-2">
@@ -56,7 +56,7 @@ export function Login() {
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <p className="text-2xl font-bold tracking-tight text-brand-700">Arara</p>
+          <p className="text-2xl font-bold tracking-tight text-brand-700">Vitré</p>
           <h1 className="mt-4 text-xl font-semibold text-stone-900">Entrar</h1>
           <p className="mt-1 text-sm text-stone-500">Estoque, vendas e caixa da sua loja</p>
         </div>

@@ -103,7 +103,7 @@ function OpenTill() {
 
 /** The cart survives a reload of the tab (an F5 by mistake), for this till session only. */
 function useSavedCart(sessionId: number) {
-  const key = `arara.cart.${sessionId}`;
+  const key = `vitre.cart.${sessionId}`;
   const [lines, setLines] = useState<CartLine[]>(() => {
     try {
       return JSON.parse(sessionStorage.getItem(key) ?? '[]') as CartLine[];

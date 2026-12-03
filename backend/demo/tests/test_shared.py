@@ -26,7 +26,7 @@ def test_visitors_cannot_lock_each_other_out(
     api_as: Callable[..., APIClient], make_user: Callable[..., User], store: Location
 ) -> None:
     owner = api_as(Role.OWNER)
-    bia = make_user(Role.CASHIER, email="bia@arara.test", name="Bia")
+    bia = make_user(Role.CASHIER, email="bia@vitre.test", name="Bia")
     # The `store` fixture is CENTRO, one of the demo's shared locations.
     changes: list[dict[str, object]] = [
         {"is_active": False},
@@ -40,12 +40,12 @@ def test_visitors_cannot_lock_each_other_out(
     assert owner.patch(f"/api/users/{bia.pk}", {"name": "Bia S."}, format="json").status_code == 200
     assert owner.patch(f"/api/locations/{store.pk}", {"is_active": False}, format="json").status_code == 400
     # Anyone a visitor creates is theirs to change.
-    other = make_user(Role.CASHIER, email="nova@arara.test")
+    other = make_user(Role.CASHIER, email="nova@vitre.test")
     assert owner.patch(f"/api/users/{other.pk}", {"is_active": False}, format="json").status_code == 200
 
 
 def test_outside_the_demo_nothing_is_protected(
     api_as: Callable[..., APIClient], make_user: Callable[..., User]
 ) -> None:
-    bia = make_user(Role.CASHIER, email="bia@arara.test")
+    bia = make_user(Role.CASHIER, email="bia@vitre.test")
     assert api_as(Role.OWNER).patch(f"/api/users/{bia.pk}", {"is_active": False}, format="json").status_code == 200

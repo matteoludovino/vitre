@@ -24,7 +24,7 @@ def test_a_short_story_is_consistent() -> None:
     assert PurchaseOrder.objects.filter(status=PurchaseOrder.Status.SENT).exists()
     assert Transfer.objects.filter(status=Transfer.Status.IN_TRANSIT).count() == 1
     assert InventoryCount.objects.filter(status=InventoryCount.Status.APPLIED).count() == 1
-    assert User.objects.get(email="marta@arara.test").check_password(PASSWORD)
+    assert User.objects.get(email="marta@vitre.test").check_password(PASSWORD)
 
 
 @override_settings(DEMO_MODE=False, DEBUG=False)

@@ -20,16 +20,16 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: arara
-          POSTGRES_PASSWORD: arara
-          POSTGRES_DB: arara
+          POSTGRES_USER: vitre
+          POSTGRES_PASSWORD: vitre
+          POSTGRES_DB: vitre
         ports: ["5436:5432"]
         options: >-
-          --health-cmd "pg_isready -U arara -d arara"
+          --health-cmd "pg_isready -U vitre -d vitre"
           --health-interval 5s --health-timeout 3s --health-retries 10
     env:
       ENVIRONMENT: test
-      DATABASE_URL: postgres://arara:arara@localhost:5436/arara
+      DATABASE_URL: postgres://vitre:vitre@localhost:5436/vitre
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.3

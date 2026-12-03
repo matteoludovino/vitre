@@ -35,15 +35,15 @@ def test_sign_in_returns_who_and_what(make_user: Callable[..., User]) -> None:
 
 
 def test_email_is_case_insensitive(make_user: Callable[..., User]) -> None:
-    user = make_user(email="ana@arara.test")
-    assert login(csrf_client(), "  ANA@Arara.TEST ").status_code == 200
-    assert user.email == "ana@arara.test"
+    user = make_user(email="ana@vitre.test")
+    assert login(csrf_client(), "  ANA@Vitre.TEST ").status_code == 200
+    assert user.email == "ana@vitre.test"
 
 
 def test_wrong_password_and_unknown_email_get_the_same_answer(make_user: Callable[..., User]) -> None:
     user = make_user()
     wrong = login(csrf_client(), user.email, "not-the-password")
-    unknown = login(csrf_client(), "nobody@arara.test")
+    unknown = login(csrf_client(), "nobody@vitre.test")
     assert wrong.status_code == unknown.status_code == 400
     assert wrong.json() == unknown.json() == {"detail": "E-mail ou senha incorretos."}
 

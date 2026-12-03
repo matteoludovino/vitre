@@ -7,13 +7,13 @@ from django.conf import settings
 
 ACCOUNTS = frozenset(
     {
-        "marta@arara.test",
-        "rafael@arara.test",
-        "lia@arara.test",
-        "bia@arara.test",
-        "davi@arara.test",
-        "caio@arara.test",
-        "joao@arara.test",
+        "marta@vitre.test",
+        "rafael@vitre.test",
+        "lia@vitre.test",
+        "bia@vitre.test",
+        "davi@vitre.test",
+        "caio@vitre.test",
+        "joao@vitre.test",
     }
 )
 LOCATIONS = frozenset({"CENTRO", "SHOP", "DEP"})

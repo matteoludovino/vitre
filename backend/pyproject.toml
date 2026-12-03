@@ -1,7 +1,7 @@
 [project]
-name = "arara-api"
+name = "vitre-api"
 version = "0.1.0"
-description = "Arara API: inventory, purchasing and point of sale for clothing stores"
+description = "Vitré API: inventory, purchasing and point of sale for clothing stores"
 authors = [
     { name = "Matteo Ludovino", email = "matteoludovino@gmail.com" }
 ]

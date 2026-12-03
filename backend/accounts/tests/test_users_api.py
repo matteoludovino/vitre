@@ -21,7 +21,7 @@ def test_owner_creates_a_person_with_locations(api_as: Callable[..., APIClient],
     response = client.post(
         "/api/users",
         {
-            "email": " Bia@Arara.test ",
+            "email": " Bia@Vitre.test ",
             "name": "Bia Souza",
             "role": "stockist",
             "locations": [store.pk],
@@ -31,16 +31,16 @@ def test_owner_creates_a_person_with_locations(api_as: Callable[..., APIClient],
     )
     assert response.status_code == 201, response.json()
     body = response.json()
-    assert body["email"] == "bia@arara.test"
+    assert body["email"] == "bia@vitre.test"
     assert body["locations"] == [store.pk]
     assert "password" not in body
 
 
 def test_emails_are_unique_regardless_of_case(api_as: Callable[..., APIClient], make_user: Callable[..., User]) -> None:
-    make_user(email="caio@arara.test")
+    make_user(email="caio@vitre.test")
     response = api_as(Role.OWNER).post(
         "/api/users",
-        {"email": "CAIO@arara.test", "name": "Outro Caio", "role": "cashier", "password": "senha-boa-2026"},
+        {"email": "CAIO@vitre.test", "name": "Outro Caio", "role": "cashier", "password": "senha-boa-2026"},
         format="json",
     )
     assert response.status_code == 400
@@ -50,7 +50,7 @@ def test_emails_are_unique_regardless_of_case(api_as: Callable[..., APIClient], 
 def test_weak_passwords_are_refused(api_as: Callable[..., APIClient]) -> None:
     response = api_as(Role.OWNER).post(
         "/api/users",
-        {"email": "d@arara.test", "name": "Davi", "role": "cashier", "password": "12345678"},
+        {"email": "d@vitre.test", "name": "Davi", "role": "cashier", "password": "12345678"},
         format="json",
     )
     assert response.status_code == 400

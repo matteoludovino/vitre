@@ -1,4 +1,4 @@
-# Arara
+# Vitré
 
 Inventory, purchasing and point of sale for small clothing and shoe stores: products in a size × color grid, several stores and a warehouse, transfers, blind stock counts, a keyboard-first till and reports. The kind of system a small retailer pays a monthly fee for, built around careful data modeling.
 
@@ -78,7 +78,7 @@ cd backend
 cp .env.example .env
 uv sync
 uv run python manage.py migrate
-uv run python manage.py seed_demo        # a demo shop with weeks of history (password: arara-demo-2026)
+uv run python manage.py seed_demo        # a demo shop with weeks of history (password: vitre-demo-2026)
 uv run python manage.py runserver 8010   # API on http://localhost:8010/api, docs on /api/docs/
 
 cd ../frontend
@@ -86,7 +86,7 @@ npm install
 npm run dev                              # http://localhost:5174 (proxies /api to :8010)
 ```
 
-Demo accounts (all `@arara.test`): `marta` owner, `rafael` and `lia` managers, `bia`, `davi` and `caio` cashiers, `joao` stockist.
+Demo accounts (all `@vitre.test`): `marta` owner, `rafael` and `lia` managers, `bia`, `davi` and `caio` cashiers, `joao` stockist.
 
 ## Checks
 

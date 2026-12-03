@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "arara-api"
+name = "vitre-api"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

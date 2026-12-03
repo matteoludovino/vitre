@@ -23,7 +23,7 @@ def make_location(code: str | None = None, name: str | None = None, kind: str = 
 
 def create_user(role: Role = Role.CASHIER, locations: list[Location] | None = None, **fields: Any) -> User:
     n = next(_sequence)
-    fields.setdefault("email", f"pessoa{n}@arara.test")
+    fields.setdefault("email", f"pessoa{n}@vitre.test")
     fields.setdefault("name", f"Pessoa {n}")
     user = User.objects.create_user(password=PASSWORD, role=role, **fields)
     user.locations.set(locations or [])

@@ -1,4 +1,4 @@
-# API image. Build from this directory: docker build -t arara-api .
+# API image. Build from this directory: docker build -t vitre-api .
 FROM python:3.14-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
@@ -14,8 +14,8 @@ FROM python:3.14-slim
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 ENVIRONMENT=production
 WORKDIR /app
 COPY --from=build /app /app
-RUN useradd --system --create-home arara
-USER arara
+RUN useradd --system --create-home vitre
+USER vitre
 EXPOSE 8000
 # Migrations first: a deploy whose migration fails never serves traffic. Two workers fit the
 # free plan's 512 MB; threads cover the time spent waiting on the database.

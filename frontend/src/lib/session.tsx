@@ -36,7 +36,7 @@ export function useSession(): Session {
   return session;
 }
 
-const storageKey = (me: Me) => `arara.location.${me.id}`;
+const storageKey = (me: Me) => `vitre.location.${me.id}`;
 
 function remembered(me: Me): number | null {
   try {

@@ -40,7 +40,7 @@ export function Layout() {
   return (
     <div className="flex min-h-screen">
       <aside className="hidden w-60 shrink-0 flex-col border-r border-stone-200 bg-white px-4 py-6 md:flex print:hidden">
-        <p className="px-2 text-xl font-bold tracking-tight text-brand-700">Arara</p>
+        <p className="px-2 text-xl font-bold tracking-tight text-brand-700">Vitré</p>
         <div className="mt-3">
           <LocationPicker />
         </div>
@@ -71,7 +71,7 @@ export function Layout() {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between gap-3 border-b border-stone-200 bg-white px-4 py-3 md:hidden print:hidden">
-          <span className="font-bold text-brand-700">Arara</span>
+          <span className="font-bold text-brand-700">Vitré</span>
           <div className="flex gap-2">
             <LocationPicker />
             <select
