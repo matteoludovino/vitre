@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router';
 import { Alert, Button, Field, formData, Input } from '../components/ui';
+import { Logo } from '../components/Logo';
 import { api } from '../lib/api';
 import type { Me } from '../lib/types';
 
@@ -53,33 +54,61 @@ export function Login() {
     },
   });
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <p className="text-2xl font-bold tracking-tight text-accent">Vitré</p>
-          <h1 className="mt-4 text-xl font-semibold text-foreground">Entrar</h1>
-          <p className="mt-1 text-sm text-muted">Estoque, vendas e caixa da sua loja</p>
-        </div>
-        <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
-          <form
-            className="space-y-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              login.mutate(formData(e.currentTarget));
-            }}
-          >
-            <Field label="E-mail">{(id) => <Input id={id} name="email" type="email" autoComplete="email" required />}</Field>
-            <Field label="Senha">
-              {(id) => <Input id={id} name="password" type="password" autoComplete="current-password" required />}
-            </Field>
-            {login.error && <Alert>{login.error.message}</Alert>}
-            <Button type="submit" className="w-full" busy={login.isPending}>
-              Entrar
-            </Button>
-          </form>
-          {DEMO && <DemoAccounts busy={login.isPending} onPick={(email) => login.mutate({ email, password: DEMO_PASSWORD })} />}
+    <main className="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="flex items-center justify-center px-4 py-12 sm:px-8">
+        <div className="w-full max-w-sm">
+          <Logo size="md" className="mb-10 lg:hidden" />
+          <h1 className="text-2xl font-bold text-foreground">Entrar</h1>
+          <p className="mt-1 text-sm text-muted">Estoque, vendas e caixa da sua loja, num só lugar.</p>
+          <div className="mt-8 rounded-xl border border-border bg-surface p-6 shadow-xs">
+            <form
+              className="space-y-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                login.mutate(formData(e.currentTarget));
+              }}
+            >
+              <Field label="E-mail">{(id) => <Input id={id} name="email" type="email" autoComplete="email" required />}</Field>
+              <Field label="Senha">
+                {(id) => <Input id={id} name="password" type="password" autoComplete="current-password" required />}
+              </Field>
+              {login.error && <Alert>{login.error.message}</Alert>}
+              <Button type="submit" className="w-full" busy={login.isPending}>
+                Entrar
+              </Button>
+            </form>
+            {DEMO && <DemoAccounts busy={login.isPending} onPick={(email) => login.mutate({ email, password: DEMO_PASSWORD })} />}
+          </div>
         </div>
       </div>
+      <BrandPanel />
     </main>
+  );
+}
+
+/** The institutional half of the sign-in page: Midnight in either theme. */
+function BrandPanel() {
+  return (
+    <aside className="relative hidden overflow-hidden bg-midnight p-12 text-cloud lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between xl:p-16">
+      <Logo variant="light" size="md" />
+      <div className="relative z-10 max-w-md">
+        <p className="font-display text-5xl leading-[1.05] font-bold tracking-[-0.03em]">Do estoque à vitrine.</p>
+        <p className="mt-5 text-lg text-midnight-muted">Gestão inteligente para o varejo de moda.</p>
+        <div className="mt-10 h-1 w-40 rounded-full bg-accent-blue" />
+        <p className="mt-5 text-xs font-medium tracking-[0.18em] text-midnight-muted uppercase">Retail management platform</p>
+      </div>
+      <BrandGeometry />
+    </aside>
+  );
+}
+
+/** The symbol's geometry, drawn large and faint: thick and thin strokes, and the accent. */
+function BrandGeometry() {
+  return (
+    <svg viewBox="0 0 400 400" className="pointer-events-none absolute top-[6%] -right-6 w-[26rem] text-cloud" aria-hidden>
+      <path d="M30 100H112L200 262L282 100H322L200 350Z" fill="currentColor" opacity={0.04} />
+      <path d="M30 100H112L200 262L282 100H322L200 350Z" fill="none" stroke="currentColor" strokeOpacity={0.12} strokeWidth={1} />
+      <path d="M267 77H307L368 12H328Z" fill="#648CFF" opacity={0.9} />
+    </svg>
   );
 }

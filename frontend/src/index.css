@@ -106,6 +106,8 @@
   --color-ice-blue: #e9efff;
   --color-graphite: #252a34;
   --color-cloud: #f6f7fa;
+  /* Secondary text on Midnight (7.5:1), for panels that stay dark in either theme. */
+  --color-midnight-muted: #9fadc4;
 
   --color-background: var(--background);
   --color-surface: var(--surface);
