@@ -26,6 +26,21 @@ The interface is in Brazilian Portuguese (the product is for Brazilian stores); 
 |---|---|---|
 | ![Stock by color and size, scheduled price](docs/screenshots/product.png) | ![Units sold by color and size](docs/screenshots/size-color.png) | ![Net sales per day and margin](docs/screenshots/reports.png) |
 
+## Design
+
+The brand is about operational precision with a clean storefront look: *do estoque à vitrine*, from the stockroom to the shop window.
+
+| Sign-in | Dark theme |
+|---|---|
+| ![Sign-in page: the form on the left, the brand panel in midnight blue on the right](docs/screenshots/sign-in.png) | ![Reports in the dark theme, each figure compared with the previous period](docs/screenshots/reports-dark.png) |
+
+- **Symbol**: "V Accent", a V with one thick and one thin stroke, as in editorial type, topped by the acute accent of *vitré* in blue. The wordmark is "vitré." in Manrope ExtraBold. SVG files are in [`docs/brand`](docs/brand).
+- **Color**: Vitré Blue `#315BE8` for actions and the current page, Midnight `#101B32` for text and the sign-in panel, Ice `#E9EFFF` for soft fills. Each status color (success, warning, danger, info) comes as a text color, a soft background and a border.
+- **Type**: Manrope for headings and the wordmark, Inter for the interface, tabular figures in number columns and inputs.
+- **Themes**: light, dark and automatic (follows the system), switched in the header and applied before the first paint, so the page never flashes. Components only use semantic tokens (CSS variables mapped into Tailwind), never a hex value.
+- **Contrast is a test**: [`theme-contrast.test.ts`](frontend/src/theme-contrast.test.ts) reads the tokens from the stylesheet and requires WCAG AA (4.5:1) for 20 text and background pairs in both themes. That's why secondary text is `#5B687C` rather than a lighter slate, and dark-theme buttons are `#3D66EE`.
+- **Layout**: a 248 px sidebar grouped into Sales, Merchandise and Management, a 64 px header with a breadcrumb, Lucide icons. On a phone the sidebar becomes a drawer built on the native `<dialog>`.
+
 ## The data model in one picture
 
 ```mermaid
